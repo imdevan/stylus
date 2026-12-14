@@ -26,12 +26,25 @@ function index() {
   const rows = listStyles().map(({ file, path }) => {
     const { meta, body } = parseUserCSS(readFileSync(path, 'utf8'));
     const domains = targets(body).map((t) => (t.href ? link(t.href, t.label) : `<code>${esc(t.label)}</code>`));
-    return `<li>${link(`/styles/${file}`, meta.name ?? file)} <small>v${esc(meta.version)} · ${esc(file)}</small><br><small>${esc(meta.description)}</small>${
-      domains.length ? `<br><small>domains: ${domains.join(', ')}</small>` : ''
-    }</li>`;
+    return `<li>${link(`/styles/${file}`, meta.name ?? file)} <small>v${esc(meta.version)} · ${esc(file)}</small><br><small>${esc(meta.description)}</small>${domains.length ? `<br><small class="domains">domains: ${domains.join(', ')}</small>` : ''
+      }</li>`;
   });
   return `<!doctype html><meta charset="utf-8"><title>userstyles dev</title>
-<style>body{font:15px/1.5 system-ui;max-width:42rem;margin:3rem auto;padding:0 1rem}li{margin:.75rem 0}small{color:#777}</style>
+<style>
+body{font:15px/1.5 system-ui;max-width:42rem;margin:3rem auto;padding:0 1rem}
+small{color:#777}
+ul{list-style:none;padding:0}
+li{position:relative;margin:.75rem 0;padding:.75rem 1rem;border:1px solid #ccc;border-radius:.5rem;background:#fafafa;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s,transform .05s}
+li:hover{border-color:#28fefe;box-shadow:0 4px 16px rgb(40 89 89 / .618)}
+li:hover > a{color:#285959}
+li:active{transform:translateY(1px)}
+li:has(> a:focus-visible){outline:2px solid #28fefe;outline-offset:2px}
+li > a{font-weight:600;color:inherit;text-decoration:none}
+li > a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+li > a:focus-visible{outline:none}
+.domains a{position:relative;z-index:1;color:#285959}
+@media (prefers-color-scheme:dark){body{background:#151515;color:#ddd}li{background:#1e1e1e;border-color:#333}li:hover > a,.domains a{color:#28fefe}}
+</style>
 <h1>userstyles dev server</h1>
 <p>Click a style. Stylus opens its installer: tick <b>Live reload</b>, then install.
 Keep that installer tab open; every save in your editor updates the style.</p>
@@ -59,5 +72,5 @@ createServer((req, res) => {
   if (process.env.NO_OPEN) return;
   const [cmd, args] =
     process.platform === 'darwin' ? ['open', [url]] : process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]] : ['xdg-open', [url]];
-  spawn(cmd, args, { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
+  spawn(cmd, args, { stdio: 'ignore', detached: true }).on('error', () => { }).unref();
 });
