@@ -1,0 +1,13 @@
+/* ==UserStyle==
+@name           Example Dark
+@version        1.0.0
+@description    Example Dark for example.com
+==/UserStyle== */
+
+@-moz-document domain("example.com") {
+  @import "./_shared/dark-base.css";
+
+  a {
+    color: var(--us-accent) !important;
+  }
+}
