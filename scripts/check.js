@@ -1,15 +1,22 @@
-import { readFileSync } from 'node:fs';
-import { listStyles, parseUserCSS } from './lib.js';
+import { parseUserCSS } from './lib.js';
+import { buildAll, orphans } from './build.js';
 
 // Mirrors what userstyles.world requires (ValidateCode): name, namespace,
 // version, and at least one @-moz-document section.
 const SEMVER = /^\d+\.\d+\.\d+([-+][\w.-]+)?$/;
-let failed = 0;
+// Builds in memory and checks the result, so styles/ must match src/.
+const { built, errors } = buildAll({ write: false });
+let failed = errors.length;
+for (const e of errors) console.error(`✗ ${e}`);
+for (const o of orphans()) {
+  failed++;
+  console.error(`✗ styles/${o.file} has no src/${o.file}`);
+}
 
-for (const { file, path } of listStyles()) {
-  const code = readFileSync(path, 'utf8');
+for (const { src: { file }, code, changed } of built) {
   const { meta, body, error } = parseUserCSS(code);
   const errs = error ? [error] : [];
+  if (changed) errs.push('styles/ is out of date with src/: run `npm run build` and commit');
   for (const k of ['name', 'namespace', 'version']) if (!meta[k]) errs.push(`missing @${k}`);
   if (meta.version && !SEMVER.test(meta.version)) errs.push(`@version "${meta.version}" is not semver`);
   if (meta.name && meta.name.length > 50) errs.push('@name longer than 50 chars (USW limit)');

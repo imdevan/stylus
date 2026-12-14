@@ -1,8 +1,8 @@
 import { createServer } from 'node:http';
 import { spawn } from 'node:child_process';
-import { readFileSync, existsSync } from 'node:fs';
-import { join, basename } from 'node:path';
-import { STYLES_DIR, listStyles, parseUserCSS, pkg } from './lib.js';
+import { watch } from 'node:fs';
+import { SRC_DIR, listSources, compile, parseUserCSS, pkg } from './lib.js';
+import { buildAll } from './build.js';
 
 const port = Number(process.env.PORT ?? pkg.config.port);
 const esc = (s = '') => s.replace(/[&<>"]/g, (c) => `&${{ '&': 'amp', '<': 'lt', '>': 'gt', '"': 'quot' }[c]};`);
@@ -23,8 +23,11 @@ function targets(body) {
 const link = (href, text) => `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>`;
 
 function index() {
-  const rows = listStyles().map(({ file, path }) => {
-    const { meta, body } = parseUserCSS(readFileSync(path, 'utf8'));
+  const rows = listSources().map((src) => {
+    const { file } = src;
+    let code;
+    try { code = compile(src); } catch (e) { return `<li><b>${esc(file)}</b><br><small class="err">${esc(e.message)}</small></li>`; }
+    const { meta, body } = parseUserCSS(code);
     const domains = targets(body).map((t) => (t.href ? link(t.href, t.label) : `<code>${esc(t.label)}</code>`));
     return `<li>${link(`/styles/${file}`, meta.name ?? file)} <small>v${esc(meta.version)} · ${esc(file)}</small><br><small>${esc(meta.description)}</small>${domains.length ? `<br><small class="domains">domains: ${domains.join(', ')}</small>` : ''
       }</li>`;
@@ -33,6 +36,7 @@ function index() {
 <style>
 body{font:15px/1.5 system-ui;max-width:42rem;margin:3rem auto;padding:0 1rem}
 small{color:#777}
+.err{color:#d33}
 ul{list-style:none;padding:0}
 li{position:relative;margin:.75rem 0;padding:.75rem 1rem;border:1px solid #ccc;border-radius:.5rem;background:#fafafa;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .15s,transform .05s}
 li:hover{border-color:#28fefe;box-shadow:0 4px 16px rgb(40 89 89 / .618)}
@@ -59,18 +63,39 @@ createServer((req, res) => {
     return res.end(index());
   }
   const m = url.pathname.match(/^\/styles\/([\w.-]+\.user\.css)$/);
-  const path = m && join(STYLES_DIR, basename(m[1]));
-  if (!path || !existsSync(path)) {
+  const src = m && listSources().find((s) => s.file === m[1]);
+  if (!src) {
     res.writeHead(404, headers);
     return res.end('not found');
   }
+  // Build fresh on every request, so Stylus live reload sees changes to partials too.
+  let code;
+  try {
+    code = compile(src);
+  } catch (e) {
+    res.writeHead(500, { ...headers, 'content-type': 'text/plain; charset=utf-8' });
+    return res.end(e.message);
+  }
   res.writeHead(200, { ...headers, 'content-type': 'text/css; charset=utf-8' });
-  res.end(readFileSync(path));
+  res.end(code);
 }).listen(port, '127.0.0.1', () => {
   const url = `http://localhost:${port}`;
   console.log(`userstyles dev server: ${url}`);
+  rebuild();
   if (process.env.NO_OPEN) return;
   const [cmd, args] =
     process.platform === 'darwin' ? ['open', [url]] : process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]] : ['xdg-open', [url]];
   spawn(cmd, args, { stdio: 'ignore', detached: true }).on('error', () => { }).unref();
+});
+
+// Keep styles/ in sync while you edit, so `git diff` shows the built result.
+let timer;
+function rebuild() {
+  const { built, errors } = buildAll();
+  for (const { src, changed } of built) if (changed) console.log(`✎ styles/${src.file}`);
+  for (const e of errors) console.error(`✗ ${e}`);
+}
+watch(SRC_DIR, { recursive: true }, () => {
+  clearTimeout(timer);
+  timer = setTimeout(rebuild, 50);
 });

@@ -11,9 +11,9 @@
   "scripts": {
     "dev": "node scripts/dev.js",
     "new": "node scripts/new.js",
+    "build": "node scripts/build.js",
     "check": "node scripts/check.js",
-    "urls": "node scripts/urls.js",
-    "usw:push": "node scripts/usw-push.js"
+    "urls": "node scripts/urls.js"
   },
   "engines": { "node": ">=20" }
 }
