@@ -4,11 +4,12 @@
   "type": "module",
   "description": "My userstyles: stored in git, tested with Stylus live reload, published to userstyles.world",
   "config": {
-    "github": "imdevan/userstyles",
+    "github": "imdevan/stylus-dev",
     "branch": "main",
     "port": 5173
   },
   "scripts": {
+    "setup": "git config core.hooksPath .githooks",
     "dev": "node scripts/dev.js",
     "new": "node scripts/new.js",
     "build": "node scripts/build.js",

@@ -18,7 +18,13 @@ scripts/                 build, dev server, scaffolding, validation, publishing
 git clone https://github.com/imdevan/stylus.git
 cd stylus
 ```
-No `npm install` needed, there are no dependencies.
+No `npm install` needed, there are no dependencies. Turn on the git hook once per clone:
+```sh
+npm run setup   # git config core.hooksPath .githooks
+```
+The pre-commit hook builds, patch-bumps `@version` of every style whose output changed since the last commit,
+and stages the result, so a commit always ships a version installed copies will pick up. It stops if `src/`
+has unstaged changes (stage or stash them). Skip it once with `git commit --no-verify`.
 
 ### 1. Create a style
 ```sh
@@ -96,9 +102,10 @@ Do this once per style:
 
 After that, publishing is just:
 ```sh
-npm run build -- --bump
-git add -A && git commit -m "my-style: …" && git push
+git add -A && git commit -m "my-style: …" && git push   # the hook builds and bumps
 ```
+Without the hook, run `npm run build -- --bump` before committing. It only bumps styles whose output differs from
+the last commit, so a change that was committed without a bump won't be picked up later.
 USW picks up the new version on its next mirror sync. Installed copies also update through `@updateURL`.
 
 ## Moving existing styles over
