@@ -1,0 +1,18 @@
+/* ==UserStyle==
+@name           Google Docs Hide Companion Apps
+@namespace      github.com/imdevan/stylus
+@version        1.0.0
+@description    Google Docs Hide Companion Apps
+@author         imdevan
+==/UserStyle== */
+
+@-moz-document url-prefix("https://docs.google.com/document/d/") {
+    /* Insert code here... */
+    .docs-companion-app-switcher-container {
+        display: none;
+    }
+
+    #docs-editor {
+        width: 100%;
+    }
+}

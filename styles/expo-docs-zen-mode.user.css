@@ -1,0 +1,29 @@
+/* ==UserStyle==
+@name           Expo Docs Zen Mode
+@namespace      github.com/imdevan/stylus/expo-docs-zen-mode
+@version        1.0.0
+@description    For when you just want to shut out the world and read, expo docs specifically.
+@author         Me
+@license        MIT
+@homepageURL    https://github.com/imdevan/stylus
+@updateURL      https://raw.githubusercontent.com/imdevan/stylus/main/styles/expo-docs-zen-mode.user.css
+@preprocessor   default
+==/UserStyle== */
+/* Generated from src/expo-docs-zen-mode.user.css by `npm run build`. Edit the source, not this file. */
+
+@-moz-document url-prefix("https://docs.expo.dev/") {
+    /* Insert code here... */
+    div.flex.h-full.shrink-0.flex-col.overflow-hidden.border-r,
+    div.flex.shrink-0.flex-col.overflow-hidden.border-l,
+    header.relative.z-10.mx-auto.flex.items-center.justify-between{
+        opacity: 0;
+        transition: opacity 0.3s ease-in-out;
+    }
+
+    div.flex.h-full.shrink-0.flex-col.overflow-hidden.border-r:hover,
+    div.flex.shrink-0.flex-col.overflow-hidden.border-l:hover,
+    header.relative.z-10.mx-auto.flex.items-center.justify-between:hover {
+        opacity: 1;
+        transition: opacity 03s ease-in-out;
+    }
+}

@@ -1,0 +1,117 @@
+/* ==UserStyle==
+@name           LinkedIn Messaging
+@namespace      github.com/imdevan/stylus/linkedin-messaging
+@version        1.2.1
+@description    "Linkedin Messaging is so ugly! Save me! 🤮" this style is a WIP
+
+@preprocessor stylus
+
+@author         imdevan
+
+@var checkbox hideAllButtons 'Hide All The Buttons!' 0
+@var checkbox hideBorders 'Hide Borders' 1
+@var checkbox customBackground 'Custom background' 1
+@var checkbox hideMessageBar 'Hide "messages" bottom bar' 1
+@var checkbox hideHeader 'Hide header' 1
+
+@var color backgroundColor 'Custom BG Color (if set)' rgba(255,255,255,1)
+@license        MIT
+@homepageURL    https://github.com/imdevan/stylus
+@updateURL      https://raw.githubusercontent.com/imdevan/stylus/main/styles/linkedin-messaging.user.css
+==/UserStyle== */
+/* Generated from src/linkedin-messaging.user.css by `npm run build`. Edit the source, not this file. */
+
+
+i = !important
+
+@-moz-document url-prefix("https://www.linkedin.com/messaging/") {
+    .scaffold-layout__aside {
+        display: none i
+    }
+
+    .scaffold-layout__row.scaffold-layout__content.scaffold-layout__content--list-detail-aside.scaffold-layout__content--has-aside {
+        grid-template-columns: 1fr i
+        column-gap: 0px i
+        display: grid i
+        grid-template-areas: "main" i
+    }
+
+    #main,
+    .msg-form__footer {
+        background: none
+    }
+    
+    
+    .msg-form__footer {
+        padding-top: 0px i
+    }
+
+    * {
+        if customBackground {
+            background: backgroundColor i
+            background-color: backgroundColor i
+        }
+        
+	    if hideBorders {
+            box-shadow: none i
+            border: none i
+            border-width: 0px i
+            border-color: rgba(0,0,0,0) i
+
+            border-top-color: rgba(0,0,0,0) i
+            border-left-color: rgba(0,0,0,0) i
+            border-right-color: rgba(0,0,0,0) i
+            border-bottom-color: rgba(0,0,0,0) i
+
+            border-top-width: 0px i
+            border-left-width: 0px i
+            border-right-width: 0px i
+            border-bottom-width: 0px i
+        }
+    }
+    
+    .msg-form--thread .msg-form__msg-content-container .msg-form__contenteditable, .msg-overlay-conversation-bubble--jumbo .msg-form__msg-content-container .msg-form__contenteditable, .msg-thread--pillar .msg-form__msg-content-container .msg-form__contenteditable {
+        min-height: 50px i
+    }
+    
+    if hideHeader {
+        .global-nav__a11y-menu.global-alert-offset-top,
+        #global-nav {
+                        display: none i
+                       
+        }
+        
+        
+        .scaffold-layout--has-list-detail.scaffold-layout--reflow,
+        .authentication-outlet {
+            padding-top: 0px i
+            height: 100vh i
+        }
+}
+    
+    if hideAllButtons {
+        div.msg-cross-pillar-inbox-top-bar-wrapper__container,
+        div.msg-conversations-container__title-row {
+            display: none i
+        }
+    }
+    
+    if hideMessageBar {
+        .msg-overlay,
+        .msg-overlay-list-bubble{
+            display none
+        }
+        .msg-form__footer {
+            padding-bottom: 10px i
+        }
+    }
+    /* Chrome, Edge, Safari */
+    ::-webkit-scrollbar {
+      display: none i
+    }
+
+    /* Firefox */
+    * {
+      scrollbar-width: none i
+    }
+}

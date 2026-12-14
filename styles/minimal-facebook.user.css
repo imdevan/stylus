@@ -1,0 +1,217 @@
+/* ==UserStyle==
+@name           Minimal facebook
+@namespace      github.com/imdevan/stylus/minimal-facebook
+@version        1.3.0
+@description    A minimal facebook design. Most things are hidden but accessible. 
+@preprocessor   stylus
+@author         imdevan
+
+@var checkbox amoled  'Amoled' 0
+@var color primary-color "Background color" "#181818"
+@var color nav-color "Top Nav Color color" "rgba(24,24,24,0.95)"
+@var checkbox hideReels 'Hide Reels' 1
+
+// Todo: update toggles to match fb sidebars
+@var checkbox hideCreatePost "Hide Create Post" 1
+@var checkbox hideNotifications "Hide Notifications" 1
+@var checkbox hideTopMenu "Hide Top Menu" 1
+@var checkbox hideSearch "Hide Search" 1
+@var checkbox hideNewMessage "Hide New Message" 1
+@var checkbox hideRecentMessages "Hide Recent Message" 1
+@var checkbox hideLeftSidebar "Hide Left Sidebar" 1
+@var checkbox hideRightSidebar "Hide Right Sidebar" 1
+
+@var range showTime "Show Time" [2,0,4,0.1,'s']
+@var range showDelay "Show Delay" [0,0,4,0.1,'s']
+@var range hideTime "Hide Time" [0.5,0,4,0.1,'s']
+@license        MIT
+@homepageURL    https://github.com/imdevan/stylus
+@updateURL      https://raw.githubusercontent.com/imdevan/stylus/main/styles/minimal-facebook.user.css
+==/UserStyle== */
+/* Generated from src/minimal-facebook.user.css by `npm run build`. Edit the source, not this file. */
+
+@-moz-document url-prefix("https://www.facebook.com/") {
+    /** todo: add styles for content viewing and page views */
+
+   :root {
+        --bg: amoled ? #000000 : primary-color;
+        --nav-bg: (amoled) ? rgba(0,0,0,0.5) : nav-color;
+       
+        --bg-secondary: rgba(24,24,24,1);
+        --bg-third: rgba(48,48,48,1);
+       
+       
+        --bg-0: rgba(24,24,24,0);
+        --shadow: 0 0 1rem rgba(0,0,0,0.9), 0 0 2rem rgba(0,0,0,0.9);
+        --show-delay: opacity showTime ease-in-out showDelay;
+        --hide-delay: opacity hideTime ease-in-out;
+    }
+
+	/**
+	.x135b78x,
+	*/
+    body,
+	div.xt0b8z.x1jx94hy.x1kmio9f.x1lbueug,
+    div[aria-label="Create a post"],
+    div.x1hc1fzr.x1unhpq9.x6o7n8i > div > div,
+    div.x1n2onr6.x1ja2u2z.x1jx94hy.xw5cjc7.x1dmpuos.x1vsv7so.xau1kf4.x9f619.xh8yej3.x6ikm8r.x10wlt62.xquyuld{
+        background-color: var(--bg) !important;
+        
+    }
+	
+	/**
+	.x9f619 > .x9f619, ... this selector causes issues on the nav bar
+	*/
+	.html-span.xdj266r > span.xdj266r,
+	.x6s0dn4 > .x1ja2u2z > .x6s0dn4,
+	.x1i10hfl.xjbqb8w.x1ejq31n > .t0b8zv.x1jx94hy.x1kmio9f.x1lbueug > span > span > span,
+	span.t0b8zv.x135b78x,
+	span.x135b78x,
+	.x1n2onr6.x135b78x.x1iorvi4.x78zum5.x1q0g3np.x1a2a7pz {
+        background-color: inherit !important;
+	}
+    
+	/** emoji reaction count background */
+    span.xt0b8zv.x1jx94hy.x1kmio9f,
+    span.xt0b8zv.x1jx94hy.x1kmio9f > span > span.x135b78x {
+        background-color: var(--bg) !important;
+        
+    }
+    /** Post styles */
+    div.x1n2onr6.x1ja2u2z.x1jx94hy.xw5cjc7.x1dmpuos.x1vsv7so.xau1kf4.x9f619.xh8yej3.x6ikm8r.x10wlt62.xquyuld {
+        margin-bottom: 2rem;
+    }
+
+    /** Nav bar styles */
+    div.x9f619.x1n2onr6.x1ja2u2z.x1ve1bff.x78zum5.xdt5ytf.x1s65kcs {
+        background-color: var(--nav-bg) !important;
+        border: none;
+        border-image-width: 0;
+        backdrop-filter: blur(10px);        
+        -webkit-backdrop-filter: blur(10px);
+    }
+	
+	div.x9f619.x1ja2u2z.xnzfen.x1w3jsh0.x1wbvgsv.xsugpx9.x1hagigm.xtijo5x.x1o0tod.x47corl.x10l6tqk {
+		display: none;
+	}
+    
+    /** Show on hover styles */
+
+    hideBlock = @block {
+        opacity: 0;
+        transition: var(--hide-delay);
+	}
+	
+    showBlock = @block {
+        opacity: 1;
+        transition: var(--show-delay);
+	}
+	
+	if hideCreatePost {
+		div[aria-label="Create a post"] {
+			{hideBlock} // todo: I'm not sure why this is causing a lint error
+		}
+		div[aria-label="Create a post"]:hover {
+			{showBlock}
+		}
+	}
+	if hideNotifications {
+		div[aria-label="Account Controls and Settings"] {
+			{hideBlock}
+		}
+		div[aria-label="Account Controls and Settings"]:hover {
+			{showBlock}
+		}
+	}
+	if hideTopMenu {
+		ul.xuk3077.x78zum5.x1iyjqo2.xl56j7k.xe11lzi.x1vy8oqc.x88anuq {
+			{hideBlock}
+		}
+		ul.xuk3077.x78zum5.x1iyjqo2.xl56j7k.xe11lzi.x1vy8oqc.x88anuq:hover {
+			{showBlock}
+		}
+	}
+	if hideSearch {
+		 div.x9f619.x1s65kcs.x1o0tod.x16xn7b0.xixxii4.x13vifvy.xj35x94.xhtitgo.xmy5rp {
+			{hideBlock}
+		}
+		 div.x9f619.x1s65kcs.x1o0tod.x16xn7b0.xixxii4.x13vifvy.xj35x94.xhtitgo.xmy5rp:hover {
+			{showBlock}
+		}
+	}
+	if hideNewMessage {
+		div[aria-label="New message"] {
+			{hideBlock}
+		}
+		div[aria-label="New message"]:hover {
+			{showBlock}
+		}
+	}
+	if hideRecentMessages {
+		div.x191j7n5.xdg88n9.x10l6tqk.x1useyqa > div {
+			{hideBlock}
+		}
+		div.x191j7n5.xdg88n9.x10l6tqk.x1useyqa > div:hover {
+			{showBlock}
+		}
+	}
+	if hideLeftSidebar {
+		div[aria-label="Shortcuts"] {
+			{hideBlock}
+		}
+		div[aria-label="Shortcuts"]:hover {
+			{showBlock}
+		}
+	}
+	if hideRightSidebar {
+		div[role="complementary"] {
+			{hideBlock}
+		}
+		div[role="complementary"]:hover {
+			{showBlock}
+		}
+	}
+	
+    /* Hide shorts */
+	if hideReels {
+		div.x193iq5w.xgmub6v.x1ceravr {
+			display: none;
+		}
+	}
+
+    /** Main feed styles */
+    div[role="main"] {
+        padding: 0;
+    }
+
+    div[role="banner"] a > svg {
+        fill: var(--bg-secondary);
+    }
+    
+    div[role="main"] > div {
+        /**
+           todo: make the main feed posts look nicer
+        */
+    }
+}
+
+@-moz-document url-prefix("https://www.facebook.com/reel"), url-prefix("https://www.facebook.com/photo") {
+   :root {
+        --bg: amoled ? #000000 : primary-color;
+        --nav-bg: (amoled) ? rgba(0,0,0,0.5) : nav-color;
+       
+        --bg-secondary: rgba(24,24,24,1);
+        --bg-third: rgba(48,48,48,1);
+        --bg-0: rgba(24,24,24,0);
+        --shadow: 0 0 1rem rgba(0,0,0,0.9), 0 0 2rem rgba(0,0,0,0.9);
+        --show-delay: opacity 3s ease-in-out;
+        --hide-delay: opacity 0.5s ease-in-out;
+    }
+    div[role="complementary"] {
+        opacity: 1 !important;
+    }
+
+    div[role="complementary"] div {        
+        background-color: var(--bg) !important;
+    }
+}

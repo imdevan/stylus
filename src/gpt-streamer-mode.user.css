@@ -1,0 +1,14 @@
+/* ==UserStyle==
+@name           GPT Streamer Mode
+@namespace      github.com/imdevan/stylus/gpt-streamer-mode
+@version        1.0.0
+@description    Hide gpt history (for streamers and the like)
+@author         Me
+==/UserStyle== */
+
+@-moz-document url-prefix("https://chatgpt.com/") {
+    /* Insert code here... */
+	#history > a:not(:first-child) {
+		opacity: 0;
+	}
+}

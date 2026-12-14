@@ -1,0 +1,20 @@
+/* ==UserStyle==
+@name         Blank Home Page YT
+@namespace    youtube.com
+@description  Blank youtube home page.
+@author       imdevan <huapayadevan@gmail.com> (https://github.com/imdevan)
+@preprocessor stylus
+@version      1.0.0
+@license      MIT
+==/UserStyle== */
+
+// This userstyle uses Stylus-lang preprocessor.
+// Complete preprocessor documentation at: https://stylus-lang.com
+// Writing UserCSS: https://github.com/openstyles/stylus/wiki/Writing-UserCSS
+
+@-moz-document url("https://www.youtube.com/"), url("https://www.m.youtube.com/") {
+    /* Insert code here... */
+    ytd-rich-grid-renderer {
+        display: none !important;
+    }
+}
