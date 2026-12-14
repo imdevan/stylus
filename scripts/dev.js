@@ -47,12 +47,29 @@ li > a{font-weight:600;color:inherit;text-decoration:none}
 li > a::after{content:"";position:absolute;inset:0;border-radius:inherit}
 li > a:focus-visible{outline:none}
 .domains a{position:relative;z-index:1;color:#285959}
-@media (prefers-color-scheme:dark){body{background:#151515;color:#ddd}li{background:#1e1e1e;border-color:#333}li:hover > a,.domains a{color:#28fefe}}
+#q{width:100%;box-sizing:border-box;font:inherit;padding:.5rem .75rem;border:1px solid #ccc;border-radius:.5rem;background:#fff;color:inherit}
+#q:focus{outline:2px solid #28fefe;outline-offset:1px;border-color:transparent}
+@media (prefers-color-scheme:dark){body{background:#151515;color:#ddd}li{background:#1e1e1e;border-color:#333}li:hover > a,.domains a{color:#28fefe}#q{background:#1e1e1e;border-color:#333}}
 </style>
 <h1>userstyles dev server</h1>
 <p>Click a style. Stylus opens its installer: tick <b>Live reload</b>, then install.
 Keep that installer tab open; every save in your editor updates the style.</p>
-<ul>${rows.join('')}</ul>`;
+<input id="q" type="search" placeholder="Search styles… (Enter opens top result)" autocomplete="off" autofocus>
+<ul>${rows.join('')}</ul>
+<script>
+const q = document.getElementById('q');
+const items = [...document.querySelectorAll('ul > li')];
+const text = new Map(items.map((li) => [li, li.textContent.toLowerCase()]));
+q.addEventListener('input', () => {
+  const terms = q.value.toLowerCase().split(/\\s+/).filter(Boolean);
+  for (const li of items) li.hidden = !terms.every((t) => text.get(li).includes(t));
+});
+q.addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter' || !q.value.trim()) return;
+  items.find((li) => !li.hidden)?.querySelector('a')?.click();
+});
+q.focus();
+</script>`;
 }
 
 createServer((req, res) => {
