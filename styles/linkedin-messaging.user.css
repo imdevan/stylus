@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           LinkedIn Messaging
 @namespace      github.com/imdevan/stylus/linkedin-messaging
-@version        1.2.1
+@version        1.2.2
 @description    "Linkedin Messaging is so ugly! Save me! 🤮" this style is a WIP
 
 @preprocessor stylus
@@ -20,7 +20,6 @@
 @updateURL      https://raw.githubusercontent.com/imdevan/stylus/main/styles/linkedin-messaging.user.css
 ==/UserStyle== */
 /* Generated from src/linkedin-messaging.user.css by `npm run build`. Edit the source, not this file. */
-
 
 i = !important
 
@@ -105,13 +104,13 @@ i = !important
             padding-bottom: 10px i
         }
     }
-    /* Chrome, Edge, Safari */
-    ::-webkit-scrollbar {
-      display: none i
+    /* Hide scrollbars but keep scrolling. Import inside an @-moz-document block:
+       @import "./_shared/hide-scrollbar.css"; */
+    *::-webkit-scrollbar {
+      display: none !important; /* Chrome, Safari, Opera */
     }
-
-    /* Firefox */
     * {
-      scrollbar-width: none i
+      scrollbar-width: none !important; /* Firefox */
+      -ms-overflow-style: none !important; /* IE and Edge */
     }
 }

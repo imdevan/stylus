@@ -1,0 +1,14 @@
+/* Shared options and palette for the "minimal" dark styles (stylus preprocessor).
+   Import inside an @-moz-document block:
+   @import "./_shared/minimal-dark.css"; */
+/* ==UserVars==
+@var checkbox amoled "Amoled" 0
+@var range showTime "Show Time" [2,0,4,0.1,'s']
+@var range hideTime "Hide Time" [0.5,0,4,0.1,'s']
+==/UserVars== */
+:root {
+  --bg-secondary: rgba(24,24,24,1);
+  --bg-third: rgba(48,48,48,1);
+  --bg-0: rgba(24,24,24,0);
+  --shadow: 0 0 1rem rgba(0,0,0,0.9), 0 0 2rem rgba(0,0,0,0.9);
+}

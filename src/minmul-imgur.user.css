@@ -1,33 +1,26 @@
 /* ==UserStyle==
 @name           Minmul Imgur
 @namespace      github.com/imdevan/stylus/minimul-imgur
-@version        1.2.0
+@version        1.2.1
 @description    My minimal take on imgur. Mostly designed around lurking. e.g. removed the created comment box.
 @preprocessor   stylus
 
 @author         imdevan
 
-@var checkbox amoled "Amoled" 0
 @var color backgroundColor "Background (amoled off)" rgba(24,24,24,1)
 @var checkbox hidePoster "Hide Poster" 1
 @var checkbox hideEngagement "Hide Egagement" 1
 @var checkbox hideMostViral "Hide Most Viral" 1
 @var checkbox hideTags "Hide Tags" 1
-@var range showTime "Show Time" [2,0,4,0.1,'s']
-@var range hideTime "Hide Time" [0.5,0,4,0.1,'s']
 ==/UserStyle== */
 
 
 @-moz-document url-prefix("https://imgur.com/") {
+    @import "./_shared/minimal-dark.css";
+
     :root {
         --bg: amoled ? #000 : backgroundColor;
-        --bg-secondary: rgba(24,24,24,1);
-        --bg-third: rgba(48,48,48,1);
         --nav-bg: amoled ? rgba(0,0,0,0.6) : rgba(backgroundColor,0.9);
-        --bg-0: rgba(24,24,24,0);
-        --shadow: 0 0 1rem rgba(0,0,0,0.9), 0 0 2rem rgba(0,0,0,0.9);
-        --show-delay: 2s;
-        --hide-delay: 0.5s;
     }
 
     .Gallery {
@@ -153,28 +146,6 @@
     }*/
 }
 @-moz-document url-prefix("https://imgur.com/gallery/") {
-    :root {
-        --bg: amoled ? #000 : backgroundColor;
-        --bg-secondary: rgba(24,24,24,1);
-        --bg-third: rgba(48,48,48,1);
-        --nav-bg: amoled ? rgba(0,0,0,0.6) : rgba(backgroundColor,0.9);
-        --bg-0: rgba(24,24,24,0);
-        --shadow: 0 0 1rem rgba(0,0,0,0.9), 0 0 2rem rgba(0,0,0,0.9);
-        --show-delay: 2s;
-        --hide-delay: 0.5s;
-    }
-
-    .Gallery {
-        padding: 0;
-    }
- 
-    .NavbarContainer-center,
-    .NavbarContainer-left > .Button,
-    ._adr_abp_container,
-    .Footer-wrapper{
-        display: none !important;
-    }
-    
     .ad-slot {
         margin-bottom: 0 !important;
     }

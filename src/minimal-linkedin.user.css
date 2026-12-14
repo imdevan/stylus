@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Minimal LinkedIn
 @namespace      github.com/imdevan/stylus/minimal-linkedin
-@version        1.2.1
+@version        1.2.2
 @description    My take on a minimal linkedin design. WIP
 
 @preprocessor stylus
@@ -67,19 +67,7 @@ i = !important
 	}
 	
 	
-	/* Hide the entire scrollbar */
-	::-webkit-scrollbar {
-		display: none;
-	}
-
-	/* Alternatively, set width/height to 0 */
-	::-webkit-scrollbar {
-		width: 0px;
-		height: 0px;
-	}
-	* {
-		    scrollbar-width: none;
-	}
+	@import "./_shared/hide-scrollbar.css";
 	
 	#main {
 		border-top-right-radius: 0;
@@ -105,20 +93,6 @@ i = !important
     #feed-news-module, 
    [aria-label="Side Bar"] {
         display: none i;
-    }
-}
-
-@-moz-document url-prefix("https://www.linkedin.com/mynetwork/") {
-   .msg-convo-wrapper,
-   .msg-overlay-conversation-bubble,
-   .msg-overlay-conversation-bubble--default-inactive,
-   .msg-overlay-conversation-bubble--is-active,
-   .msg-overlay-conversation-bubble--jumbo,
-   .msg-overlay-bubble-header__badge-container,
-   div.msg-overlay-list-bubble,
-   div.msg-overlay-list-bubble.msg-overlay-list-bubble__tablet-height {
-		background: secondaryColor i; 
-		background-color: secondaryColor i; 
     }
 }
 

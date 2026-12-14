@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           YT Full Tab Video
 @namespace      github.com/imdevan.com/stylus/full-tab-video
-@version        1.2.0
+@version        1.2.1
 @description    Makes the video currently being used full tab. This is a work in progress leave a comment on github if you have any issues or suggestions :) 
 @preprocessor stylus
 @author         imdevan
@@ -18,14 +18,14 @@
 /* Generated from src/yt-full-tab-video.user.css by `npm run build`. Edit the source, not this file. */
 
 @-moz-document url-prefix("https://www.youtube.com/watch"), url-prefix("https://youtube.com/watch") {
-    /* Hides the scrollbar but keeps scrolling functionality */
+    /* Hide scrollbars but keep scrolling. Import inside an @-moz-document block:
+       @import "./_shared/hide-scrollbar.css"; */
     *::-webkit-scrollbar {
-      display: none; /* Chrome, Safari, Opera */
+      display: none !important; /* Chrome, Safari, Opera */
     }
-
-	* {
-		scrollbar-width: none;  /* Firefox */
-		-ms-overflow-style: none;  /* IE and Edge */
+    * {
+      scrollbar-width: none !important; /* Firefox */
+      -ms-overflow-style: none !important; /* IE and Edge */
     }
 
     #container.style-scope.ytd-player, #ytd-player {

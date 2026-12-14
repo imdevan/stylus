@@ -1,20 +1,13 @@
 /* ==UserStyle==
 @name           The Gathering: Wide Table
 @namespace      github.com/imdevan/stylus/the-gathering-wide-table
-@version        1.0.0
+@version        1.0.1
 @description    Very specific niche styles for the gathering to make tier lists nicer (for me)
 @author         imdevan
 ==/UserStyle== */
 
 @-moz-document regexp("^https:\\/\\/thegathering\\.gg\\/.*limited-(?:tierlist|tier-list)\\/$") {
-    *::-webkit-scrollbar {
-        display: none; /* Chrome, Safari, Opera */
-    }
-
-    * {
-        scrollbar-width: none;  /* Firefox */
-        -ms-overflow-style: none;  /* IE and Edge */
-    }
+    @import "./_shared/hide-scrollbar.css";
 
     .et_pb_row,
     .wpDataTablesWrapper.datatables_wrapper {

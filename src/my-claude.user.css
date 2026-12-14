@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           My Claude
 @namespace      github.com/imdevan/stylus/my-claude
-@version        1.0.0
+@version        1.0.1
 @description    Tweakable tweaks to the claude ui
 
 @preprocessor stylus
@@ -20,35 +20,8 @@
 i = !important
 @-moz-document url-prefix("https://claude.ai/chat/") {
 	
-// Todo:Add custom colors and section hiding
-// @var checkbox customColors 'Customize Colors' 0
-// @var checkbox amoled  'Amoled' 0
-// @var color primary-color "Background color" "#181818"
-// @var color nav-color "Top Nav Color color" "rgba(24,24,24,0.95)"
-// @var checkbox hideReels 'Hide Reels' 1
-// @var checkbox hideCreatePost "Hide Create Post" 1
-// @var checkbox hideNotifications "Hide Notifications" 1
-// @var checkbox hideTopMenu "Hide Top Menu" 1
-// @var checkbox hideSearch "Hide Search" 1
-// @var checkbox hideNewMessage "Hide New Message" 1
-// @var checkbox hideRecentMessages "Hide Recent Message" 1
-// @var checkbox hideLeftSidebar "Hide Left Sidebar" 1
-// @var checkbox hideRightSidebar "Hide Right Sidebar" 1
+// Todo: add custom colors and section hiding
 
-   :root {
-        --bg: amoled ? #000000 : primary-color
-        --nav-bg: (amoled) ? rgba(0,0,0,0.5) : nav-color
-       
-        --bg-secondary: rgba(24,24,24,1)
-        --bg-third: rgba(48,48,48,1)
-       
-        --bg-0: rgba(24,24,24,0)
-        --shadow: 0 0 1rem rgba(0,0,0,0.9), 0 0 2rem rgba(0,0,0,0.9)
-        --show-delay: opacity showTime ease-in-out showDelay
-        --hide-delay: opacity hideTime ease-in-out
-    }
-
-	
 	.font-claude-response-body,
  	.font-claude-response.relative {
 		font-size: fontSize i

@@ -1,0 +1,9 @@
+/* Hide scrollbars but keep scrolling. Import inside an @-moz-document block:
+   @import "./_shared/hide-scrollbar.css"; */
+*::-webkit-scrollbar {
+  display: none !important; /* Chrome, Safari, Opera */
+}
+* {
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE and Edge */
+}

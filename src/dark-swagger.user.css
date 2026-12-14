@@ -3,20 +3,13 @@
 @namespace    github.com/imdevan/stylus/dark-swagger
 @author       imdevan
 @description  Dark Swagger is my take on Amoenus' dark theme
-@version      20240102.11.46
+@version      20240102.11.47
 @license      NONE
 @preprocessor uso
 ==/UserStyle== */
 @-moz-document domain("localhost") {
     @media only screen and (prefers-color-scheme: dark) {
-        *::-webkit-scrollbar {
-          display: none; /* Chrome, Safari, Opera */
-        }
-
-        * {
-          scrollbar-width: none;  /* Firefox */
-            -ms-overflow-style: none;  /* IE and Edge */
-        }
+        @import "./_shared/hide-scrollbar.css";
         
         a {
             color: #8c8cfa;
