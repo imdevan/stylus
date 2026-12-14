@@ -1,0 +1,19 @@
+/* ==UserStyle==
+@name           GPT Streamer Mode
+@namespace      github.com/imdevan/stylus/gpt-streamer-mode
+@version        1.0.0
+@description    Hide gpt history (for streamers and the like)
+@author         Me
+@license        MIT
+@homepageURL    https://github.com/imdevan/userstyles
+@updateURL      https://raw.githubusercontent.com/imdevan/userstyles/main/styles/gpt-streamer-mode.user.css
+@preprocessor   default
+==/UserStyle== */
+/* Generated from src/gpt-streamer-mode.user.css by `npm run build`. Edit the source, not this file. */
+
+@-moz-document url-prefix("https://chatgpt.com/") {
+    /* Insert code here... */
+	#history > a:not(:first-child) {
+		opacity: 0;
+	}
+}

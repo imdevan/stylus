@@ -1,0 +1,169 @@
+/* ==UserStyle==
+@name           Minimal LinkedIn
+@namespace      github.com/imdevan/stylus/minimal-linkedin
+@version        1.2.1
+@description    My take on a minimal linkedin design. WIP
+
+@preprocessor stylus
+
+@author         imdevan
+
+@var checkbox hideSetAlert 'Hide Job Alert' 1
+@var checkbox hidePremiumContent 'Hide Premium content ads' 1
+@var checkbox hideAllBorders 'Hide All borders' 1
+@var checkbox blurryNav 'Blurry Nav' 1
+
+@var color primaryColor 'Primary Color' rgba(0,0,0,0)
+@var color secondaryColor 'Secondary Color' rgb(27, 31, 35)
+@var color borderColor 'Border Color' rgba(255, 255, 255, 0.1)
+==/UserStyle== */
+
+i = !important
+
+@-moz-document domain("linkedin.com") {
+	.application-outlet {
+		background-color: primaryColor i; 
+	}
+	
+	.global-nav,
+ 	.basic-input,
+	.scaffold-layout-toolbar,
+	.search-global-typeahead__search-icon-container,
+ 	main.scaffold-layout__list-detail,
+	.feed-shared-update-v2,
+	[role="article"],
+ 	.comments-comments-list,
+	.share-box-feed-entry__closed-share-box,
+	.feed-shared-inline-show-more-text__see-more-less-toggle,
+	.social-details-social-counts__social-proof-text{
+		background-color: secondaryColor i; 
+	}
+	if blurryNav {
+		.global-nav {
+			background-color: rgba(secondaryColor, 0.5) i; 
+			backdrop-filter: blur(10px);        
+			-webkit-backdrop-filter: blur(10px);
+		}
+	}
+	
+	*,
+	*::after {
+		border-color: borderColor i;
+		border-bottom-color: borderColor i;
+	}
+	
+	if hideAllBorders {
+		*, 
+		*::after,
+		#main {
+			border: none i;
+			border-width: 0 i;
+		border-color: borderColor !important;
+		border-top-color: borderColor !important;
+		border-bottom-color: borderColor !important;
+		border-left-color: borderColor !important;
+		border-right-color: borderColor !important;
+		}
+	}
+	
+	
+	/* Hide the entire scrollbar */
+	::-webkit-scrollbar {
+		display: none;
+	}
+
+	/* Alternatively, set width/height to 0 */
+	::-webkit-scrollbar {
+		width: 0px;
+		height: 0px;
+	}
+	* {
+		    scrollbar-width: none;
+	}
+	
+	#main {
+		border-top-right-radius: 0;
+	}
+	
+	.msg-convo-wrapper,
+   .msg-overlay-conversation-bubble,
+   .msg-overlay-conversation-bubble--default-inactive,
+   .msg-overlay-conversation-bubble--is-active,
+   .msg-overlay-conversation-bubble--jumbo,
+   .msg-overlay-bubble-header__badge-container,
+   div.msg-overlay-list-bubble,
+   div.msg-overlay-list-bubble.msg-overlay-list-bubble__tablet-height,
+ 	.msg-overlay-list-bubble-search__search-typeahead-input.msg-overlay-list-bubble-search__search-typeahead-input,
+	.msg-form__footer {
+		background: secondaryColor i; 
+		background-color: secondaryColor i; 
+    }
+}
+@-moz-document url-prefix("https://www.linkedin.com/feed") {
+    /* Hide side bars */
+    .scaffold-layout__sticky-content,
+    #feed-news-module, 
+   [aria-label="Side Bar"] {
+        display: none i;
+    }
+}
+
+@-moz-document url-prefix("https://www.linkedin.com/mynetwork/") {
+   .msg-convo-wrapper,
+   .msg-overlay-conversation-bubble,
+   .msg-overlay-conversation-bubble--default-inactive,
+   .msg-overlay-conversation-bubble--is-active,
+   .msg-overlay-conversation-bubble--jumbo,
+   .msg-overlay-bubble-header__badge-container,
+   div.msg-overlay-list-bubble,
+   div.msg-overlay-list-bubble.msg-overlay-list-bubble__tablet-height {
+		background: secondaryColor i; 
+		background-color: secondaryColor i; 
+    }
+}
+
+@-moz-document url-prefix("https://www.linkedin.com/jobs") {
+    /* Hide side bars */
+    #workspace > div > div > div._09f7190d.f2c9fd0c._6bacfcd4._9a2aad84 > div > div > div > div._28499291 > div {
+        display: none;
+    }
+	/**
+	Job card styles
+	*/
+	.job-card-container {
+		padding-top: 2rem i;
+		padding-bottom: 2rem i;
+	}
+	
+	.job-card-list__logo-ivm {
+		transform: scale(0.8);
+		opacity: 0.5;
+	}
+
+	/* Hide set job alert */
+	if hideSetAlert {
+		header.scaffold-layout__list-header.jobs-search-results-list__header {
+			display: none;
+		}
+	}
+	
+	/* Hide premium ad */
+	if hidePremiumContent {
+		.jobs-details__main-content.jobs-details__main-content--single-pane.full-width > div:nth-child(2),
+		.jobs-premium-applicant-insights {
+			display: none !important;
+		}
+	}
+}
+
+@-moz-document url-prefix("https://www.linkedin.com/in") {
+    /* Hide side bars */
+    aside.scaffold-layout__aside {
+        display: none;
+    }
+
+    .scaffold-layout__content--has-aside {
+        grid-template-areas: "main";
+        grid-template-columns: minmax(0, auto) !important;
+    }
+}

@@ -1,0 +1,60 @@
+/* ==UserStyle==
+@name           The Gathering: Wide Table
+@namespace      github.com/imdevan/stylus/the-gathering-wide-table
+@version        1.0.0
+@description    Very specific niche styles for the gathering to make tier lists nicer (for me)
+@author         imdevan
+==/UserStyle== */
+
+@-moz-document regexp("^https:\\/\\/thegathering\\.gg\\/.*limited-(?:tierlist|tier-list)\\/$") {
+    *::-webkit-scrollbar {
+        display: none; /* Chrome, Safari, Opera */
+    }
+
+    * {
+        scrollbar-width: none;  /* Firefox */
+        -ms-overflow-style: none;  /* IE and Edge */
+    }
+
+    .et_pb_row,
+    .wpDataTablesWrapper.datatables_wrapper {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        max-width: 100vw !important;
+    }
+    
+    .column-name {
+        width: 37.5%;
+        text-align: right !important;
+    }
+    
+    .column-rating,
+    .column-floor,
+    .column-ceiling {
+        text-align: left !important;
+        width: 12.5%; /* 1/8th width */
+        width: 6.25%;
+    }
+    table.wpDataTable td.numdata {
+        text-align: center !important;
+    }
+    .column-difficulty {
+        width: 25%;
+    }
+    /* Hide columns */
+    .column-change,
+    .column-rarity, 
+    .column-color {
+        display: none;
+    }
+    
+    @media only screen and (max-width: 767px) {
+        .et_pb_row_3, 
+        body #page-container .et-db #et-boc .et-l .et_pb_row_3.et_pb_row, 
+        body.et_pb_pagebuilder_layout.single #page-container #et-boc .et-l .et_pb_row_3.et_pb_row, 
+        body.et_pb_pagebuilder_layout.single.et_full_width_page #page-container #et-boc .et-l .et_pb_row_3.et_pb_row, .et_pb_code_1 {
+            max-width: none;
+        }
+    }
+}

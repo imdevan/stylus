@@ -1,0 +1,26 @@
+/* ==UserStyle==
+@name           Rover Dark Mode - Hacky
+@namespace      github.com/imdevan/stylus
+@version        1.0.0
+@description    Dark style for Rover. Super hacky and likely has many bugs. Feel free to drop an issue on the github to complain haha. 
+@author         hi@devan.gg
+==/UserStyle== */
+
+@-moz-document url-prefix("https://www.rover.com/") {
+    /* Insert code here... */
+    html {
+        background: white;
+        filter: invert(1);
+    }
+    
+    [data-qa-id="condensed-hero"],
+    [data-qa-id="condensed-hero"] > div > div,
+    img,video, svg {
+        filter: invert(1);
+    }
+    
+    .ePQkZv {
+        background-color: rgb(219, 222, 224,0.9);
+        backdrop-filter: blur(10px);
+    }
+}

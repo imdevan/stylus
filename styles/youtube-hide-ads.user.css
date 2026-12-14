@@ -1,0 +1,19 @@
+/* ==UserStyle==
+@name           www.youtube.com/results
+@namespace      github.com/openstyles/stylus
+@version        1.0.0
+@description    A new userstyle
+@author         Me
+@license        MIT
+@homepageURL    https://github.com/imdevan/userstyles
+@updateURL      https://raw.githubusercontent.com/imdevan/userstyles/main/styles/youtube-hide-ads.user.css
+@preprocessor   default
+==/UserStyle== */
+/* Generated from src/youtube-hide-ads.user.css by `npm run build`. Edit the source, not this file. */
+
+@-moz-document url-prefix("https://www.youtube.com/") {
+    /* Insert code here... */
+    #dismissible, .ytd-in-feed-ad-layout-renderer {
+        display: none;
+    }
+}

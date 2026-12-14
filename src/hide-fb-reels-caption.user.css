@@ -1,0 +1,13 @@
+/* ==UserStyle==
+@name           Hide FB Reels Caption
+@namespace      github.com/imdevan/stylus/hide-fb-reels-caption
+@version        1.0.0
+@description    For when there is juicy content behind the caption you want to see.
+@author         imdevan
+==/UserStyle== */
+
+@-moz-document url-prefix("https://www.facebook.com/reel/") {
+    div.xw8ag78.x127lhb5.x1ey2m1c.x78zum5.xdt5ytf.xozqiw3.x1o0tod.x13a6bvl.x9zwxv7.x10l6tqk.xh8yej3 {
+        display: none;
+    }
+}

@@ -1,0 +1,76 @@
+/* ==UserStyle==
+@name           Trello Zen Mode
+@namespace      github.com/imdevan/stylus/trello-zen-mode
+@version        1.2.0
+@description    Hide all of the useless crap on trello :)
+@author         imdevan
+
+@preprocessor   stylus
+
+@var checkbox centerLists "Center Lists" 1
+==/UserStyle== */
+
+@-moz-document url-prefix("https://trello.com/b/"), url-prefix("https://trello.com/c/") {
+    #island-nav, div[data-testid="header-container"], .board-header button  {
+        display: none;
+    }
+
+    /**
+    optionally show the filter and menu buttons
+    .board-header button:not([data-testid="filter-popover-button"]), .board-header button:not([aria-label="Show menu"])
+    */
+
+    #board  {
+        display: flex;
+        margin-top: 2rem;
+
+        if centerLists {
+            justify-content: center;
+        }
+    }
+
+    @media(min-height: 600px) {
+        #board  {
+            margin-top: 4rem;
+        }
+    }
+
+    @media(min-height: 900px) {
+        #board  {
+            margin-top: 6rem;
+        }
+    }
+    
+    #board > li {
+        padding: 0.5rem;
+    }
+
+    #board > li > div {
+        background-color: rgba(16, 18, 4, 0.8);
+        box-shadow: 0px 4px 1rem rgba(0,0,0, 0.25)
+    }
+
+    /** 
+      this kind of overrides the work below, 
+      but I'm leaving it their for completion if I decide to add back that row.
+      why would you need to add a column in zen mode?
+    */
+    #board > li:last-child {
+        display: none;
+    }
+
+    div[data-testid="list-composer-button-container"] > button {
+        opacity: 0;
+        transition: all 0.6s ease-in-out;
+        border: 1px solid white;
+        background: none !important;
+        background-color: transparent !important;
+    }
+
+    div[data-testid="list-composer-button-container"] > button:hover {
+        opacity: 0.8;
+        transition: all 3s ease-in-out;
+        border: 1px solid white;
+    }
+    
+}

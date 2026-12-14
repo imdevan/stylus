@@ -1,0 +1,86 @@
+/* ==UserStyle==
+@name           Chess.com Zen Mode
+@namespace      github.com/imdevan/stylus/chess-zen-mode
+@version        1.2.0
+@description    A simple chess.com game interface
+@author         imdevan
+@preprocessor 	stylus
+
+@var color backgroundColor "Background color" #232323
+
+@var checkbox hideHomeTopRow "Hide home top row" 1
+
+@license        MIT
+@homepageURL    https://github.com/imdevan/userstyles
+@updateURL      https://raw.githubusercontent.com/imdevan/userstyles/main/styles/chess-com-zen-mode.user.css
+==/UserStyle== */
+/* Generated from src/chess-com-zen-mode.user.css by `npm run build`. Edit the source, not this file. */
+
+/**
+@-moz-document url-prefix("https://www.chess.com/game/"), url-prefix("https://www.chess.com/home/") {
+*/
+@-moz-document domain("chess.com") {
+	/* Home page */
+	
+	/** Hide ads */
+	#leaderboard-atf-ad,
+ 	#medium-rectangle-atf-ad,
+	#medium-rectangle-btf-ad {
+		display: none;
+	}
+	
+	#navigation-footer {
+		margin-top: 10rem;
+	}
+    
+	/** Hide Home Top Row */
+	if hideHomeTopRow {
+		.promo-item {
+			opacity: 0;
+			transition: opacity 0.5s ease-in-out;
+		}
+		
+		.promo-item:hover {
+			opacity: 1;
+			transition: opacity 1s ease-in-out;
+		}
+	}
+	
+	/* Board page */
+    .board-layout-nav,
+    .game-over-coach-speech-component,
+    .board-layout-ad,
+    .coach-nudge-game-review-coach-nudge,
+    .cc-modal-component {
+        display: none;
+    }
+    
+    body.theme-background {
+        background-color: backgroundColor !important;
+        background-image: none;
+    }
+	
+    .board, .sidebar-component {
+        border-radius: .75em;
+        box-shadow: 0 2em 4em rgba(0,0,0,0.75);
+        overflow: visible;
+    }
+    
+    .board-modal-container-container {
+        width: 100vw !important;
+        min-width: 100vw !important;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        top: 0;
+        left: 0;
+        position: fixed;
+        transform: none;
+        background: rgba(0,0,0,0.75);
+    }
+    
+    .board-modal-component {
+        box-shadow: 0 0em 8em rgba(0,0,0,1), 0 0em 4em rgba(0,0,0,1);
+    }
+}

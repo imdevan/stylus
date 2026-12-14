@@ -1,0 +1,213 @@
+
+/* ==UserStyle==
+@name           Minimal Sqlalchemy Docs
+@namespace      github.com/imdevan/stylus/sqlalchemy
+@version        1.2.1
+@description    My take on a minimal Sqlalchemy docs. WIP
+
+@preprocessor stylus
+
+@author         imdevan
+
+@var color primaryColor 'Primary Color' rgba(0,0,0,1)
+@var color secondaryColor 'Secondary Color' rgb(27, 31, 35)
+@var color textColor 'Text Color' rgba(200,200,200,1)
+@var color linkColor 'Link Color' rgba(50,172,200,1)
+@license        MIT
+@homepageURL    https://github.com/imdevan/userstyles
+@updateURL      https://raw.githubusercontent.com/imdevan/userstyles/main/styles/minimal-sqlalchemy-docs.user.css
+==/UserStyle== */
+/* Generated from src/minimal-sqlalchemy-docs.user.css by `npm run build`. Edit the source, not this file. */
+
+/**
+todo: seperate secondary and accent color
+*/
+
+i = !important
+
+@-moz-document domain("sqlalchemy.org") {
+
+	nav.navbar.logo,
+	body, nav,#navbarNavigation, 
+	nav.navbar.navigation,
+ 	#docs-body,
+	#docs-header,
+	#footer.footer,
+	#docs-bottom-navigation,
+	.leftmost.docutils.container,
+ 	#fixed-sidebar, 
+	#fixed-sidebar * {
+		background: none;
+		background-color: primaryColor i; 
+		color: textColor i;
+	}
+	
+	.card-body,
+	.card-body * {
+		background: none;
+		background-color: primaryColor i; 
+		color: textColor i;
+		border: none i;
+	}
+	
+	a {
+		color: linkColor i;
+	}
+	
+	.highlight-text.notranslate, .highlight, pre, .versionchanged,
+ 	.docutils.container{
+		background-color: secondaryColor i; 
+	}
+	
+	.dropdown-menu {
+		/**
+		background-color: secondaryColor i; 
+		*/
+		background-color: rgba(secondaryColor, 0.8) i; 
+		backdrop-filter: blur(10px);        
+			-webkit-backdrop-filter: blur(10px);
+	}
+	.dropdown-menu.show {
+		box-shadow: 0 0 1rem rgba(0,0,0,0.8);
+	}
+	/**
+	Todo: add accent color options
+	*/
+	.global-nav,
+ 	.basic-input,
+	.scaffold-layout-toolbar,
+	.search-global-typeahead__search-icon-container,
+ 	main.scaffold-layout__list-detail,
+	.feed-shared-update-v2,
+	[role="article"],
+ 	.comments-comments-list,
+	.share-box-feed-entry__closed-share-box,
+	.feed-shared-inline-show-more-text__see-more-less-toggle,
+	.social-details-social-counts__social-proof-text{
+		background-color: secondaryColor i; 
+	}
+	
+	if blurryNav {
+		.global-nav {
+			background-color: rgba(secondaryColor, 0.5) i; 
+			backdrop-filter: blur(10px);        
+			-webkit-backdrop-filter: blur(10px);
+		}
+	}
+	
+	*,
+	*::after {
+		border-color: borderColor i;
+		border-bottom-color: borderColor i;
+	}
+	
+	if hideAllBorders {
+		*, 
+		*::after,
+		#main {
+			border: none i;
+			border-width: 0 i;
+		border-color: borderColor !important;
+		border-top-color: borderColor !important;
+		border-bottom-color: borderColor !important;
+		border-left-color: borderColor !important;
+		border-right-color: borderColor !important;
+		}
+	}
+	
+	
+	/* Hide the entire scrollbar */
+	::-webkit-scrollbar {
+		display: none;
+	}
+
+	/* Alternatively, set width/height to 0 */
+	::-webkit-scrollbar {
+		width: 0px;
+		height: 0px;
+	}
+	* {
+		    scrollbar-width: none;
+	}
+	
+	#main {
+		border-top-right-radius: 0;
+	}
+	
+	.msg-convo-wrapper,
+   .msg-overlay-conversation-bubble,
+   .msg-overlay-conversation-bubble--default-inactive,
+   .msg-overlay-conversation-bubble--is-active,
+   .msg-overlay-conversation-bubble--jumbo,
+   .msg-overlay-bubble-header__badge-container,
+   div.msg-overlay-list-bubble,
+   div.msg-overlay-list-bubble.msg-overlay-list-bubble__tablet-height,
+ 	.msg-overlay-list-bubble-search__search-typeahead-input.msg-overlay-list-bubble-search__search-typeahead-input,
+	.msg-form__footer {
+		background: secondaryColor i; 
+		background-color: secondaryColor i; 
+    }
+	
+	/* don't show highlight on message hover */
+	.msg-s-event-listitem__message-bubble.msg-s-event-listitem__message-bubble--msg-actions-enabled:hover, 
+	.msg-s-event-listitem__message-bubble.msg-s-event-listitem__message-bubble--msg-fwd-enabled:hover, 
+	.msg-s-event-listitem__message-bubble:focus {
+		background-color: transparent !important;
+	}
+}
+@-moz-document url-prefix("https://www.linkedin.com/feed") {
+    /* Hide side bars */
+    .scaffold-layout__sticky-content,
+    #feed-news-module, 
+   [aria-label="Side Bar"] {
+        display: none i;
+    }
+}
+
+@-moz-document url-prefix("https://www.linkedin.com/mynetwork/") {
+   .msg-convo-wrapper,
+   .msg-overlay-conversation-bubble,
+   .msg-overlay-conversation-bubble--default-inactive,
+   .msg-overlay-conversation-bubble--is-active,
+   .msg-overlay-conversation-bubble--jumbo,
+   .msg-overlay-bubble-header__badge-container,
+   div.msg-overlay-list-bubble,
+   div.msg-overlay-list-bubble.msg-overlay-list-bubble__tablet-height {
+		background: secondaryColor i; 
+		background-color: secondaryColor i; 
+    }
+}
+
+@-moz-document url-prefix("https://www.linkedin.com/jobs") {
+    /* Hide side bars */
+    #workspace > div > div > div._09f7190d.f2c9fd0c._6bacfcd4._9a2aad84 > div > div > div > div._28499291 > div {
+        display: none;
+    }
+	/**
+	Job card styles
+	*/
+	.job-card-container {
+		padding-top: 2rem i;
+		padding-bottom: 2rem i;
+	}
+	
+	.job-card-list__logo-ivm {
+		transform: scale(0.8);
+		opacity: 0.5;
+	}
+
+	/* Hide set job alert */
+	if hideSetAlert {
+		header.scaffold-layout__list-header.jobs-search-results-list__header {
+			display: none;
+		}
+	}
+	
+	/* Hide premium ad */
+	if hidePremiumContent {
+		.jobs-details__main-content.jobs-details__main-content--single-pane.full-width > div:nth-child(2),
+		.jobs-premium-applicant-insights {
+			display: none !important;
+		}
+	}
+}

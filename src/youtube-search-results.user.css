@@ -1,0 +1,57 @@
+/* ==UserStyle==
+@name           www.youtube.com/results
+@namespace      github.com/openstyles/stylus
+@version        1.0.0
+@description    A new userstyle
+@author         Me
+==/UserStyle== */
+
+@-moz-document url-prefix("https://www.youtube.com/results") {
+    #contents > ytd-video-renderer {
+        padding: 8px;
+        border-radius: 16px;
+        overflow: hidden;
+        transition: all 0.2s ease-in;
+    }
+    html[dark] #contents > ytd-video-renderer:hover {
+        box-shadow: 0 0 16px rgba(255,255,255,0.2);
+    }
+    html[light] #contents > ytd-video-renderer:hover {
+        box-shadow: 0 0 16px rgba(0,0,0,0.2);
+    }
+    ytd-video-renderer[use-bigger-thumbs][bigger-thumbs-style=BIG] ytd-thumbnail.ytd-video-renderer {
+        max-width: 250px !important;
+    }
+
+    yt-formatted-string#description-text, 
+    .metadata-snippet-container,
+    .metadata-snippet-text,
+    #expandable-metadata,
+    .tp-yt-paper-tooltip,
+    ytd-badge-supported-renderer {
+        display: none !important;
+    }
+
+    .text-wrapper.ytd-video-renderer {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        justify-content: space-between;
+    }
+
+    @media (min-width: 1000px) {
+        .ytGridShelfViewModelGridShelfRow.ytd-item-section-renderer {
+            margin: auto !important;
+            justify-content: center;
+        }
+
+        .ytGridShelfViewModelGridShelfItem {
+            width: 150px !important;    
+        }
+        
+        ytd-search {
+            max-width: 800px !important;
+            margin: auto;
+        }
+    }
+}

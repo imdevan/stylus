@@ -1,0 +1,251 @@
+/* ==UserStyle==
+@name           Minmul Imgur
+@namespace      github.com/imdevan/stylus/minimul-imgur
+@version        1.2.0
+@description    My minimal take on imgur. Mostly designed around lurking. e.g. removed the created comment box.
+@preprocessor   stylus
+
+@author         imdevan
+
+@var checkbox amoled "Amoled" 0
+@var color backgroundColor "Background (amoled off)" rgba(24,24,24,1)
+@var checkbox hidePoster "Hide Poster" 1
+@var checkbox hideEngagement "Hide Egagement" 1
+@var checkbox hideMostViral "Hide Most Viral" 1
+@var checkbox hideTags "Hide Tags" 1
+@var range showTime "Show Time" [2,0,4,0.1,'s']
+@var range hideTime "Hide Time" [0.5,0,4,0.1,'s']
+==/UserStyle== */
+
+
+@-moz-document url-prefix("https://imgur.com/") {
+    :root {
+        --bg: amoled ? #000 : backgroundColor;
+        --bg-secondary: rgba(24,24,24,1);
+        --bg-third: rgba(48,48,48,1);
+        --nav-bg: amoled ? rgba(0,0,0,0.6) : rgba(backgroundColor,0.9);
+        --bg-0: rgba(24,24,24,0);
+        --shadow: 0 0 1rem rgba(0,0,0,0.9), 0 0 2rem rgba(0,0,0,0.9);
+        --show-delay: 2s;
+        --hide-delay: 0.5s;
+    }
+
+    .Gallery {
+        padding: 0;
+    }
+    
+    .GalleryPage-bg,
+    .GalleryPage {
+        background: var(--bg);
+    }
+	
+	.GalleryComment-wrapper > .hover-background {
+		visibility: none !important;
+	}
+	
+	.hover-background:hover,
+	.GalleryComment-wrapper:hover > .hover-background {
+		visibility: none !important;
+	}
+    
+    .Navbar {
+        transition: box-shadow 1s ease-in-out;
+    }
+    
+    .Navbar.isFixed {
+        transition: box-shadow 3s ease-in-out;
+        box-shadow: 0 0 1rem rgba(0,0,0,0.6);
+    }
+    
+    .Navbar {
+        background-image: none !important;
+        padding-bottom: calc(13px/2);
+        padding-top: calc(13px/2);
+        background-color: var(--nav-bg) !important;
+        backdrop-filter: blur(10px);        
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    .Accolade,
+    .HomeHeader,
+    .NavbarContainer-center,
+    .NavbarContainer-left > .Button,
+    ._adr_abp_container,
+    .Footer-wrapper {
+        display: none !important;
+    }
+    
+    /** had to keep ad place holders in or it breaks loading :(
+    div[id*="Col-Child-Imgur/Home/InContent"] {
+        display: none !important;
+    }
+    */
+    
+    body,
+    .GalleryPage-bg,
+    .GalleryPage,
+    .Gallery,
+    .HomeCover-bg {
+        background: var(--bg) !important;
+    }
+    
+    .Grid-column > div > a {
+        border-radius: 1rem;
+    }
+
+	.commentImage,
+	.commentVideo,
+    .Post-item {
+        border-radius: 1rem;
+        box-shadow: 0 0 1rem rgba(0,0,0,0.9);
+        transition: box-shadow 1s ease-in-out;
+    }
+	
+	.commentImage,
+	.commentVideo {
+		padding: 0 !important;
+		margin: 8px 0 !important;
+	}
+
+    .Post-item:hover {
+        box-shadow: 0 0 2rem rgba(0,0,0,0.9);
+        cursor: pointer;
+    }
+    
+    .Overlay {
+        background-color: rgba(0, 0, 0, 0.8) !important;
+        backdrop-filter: blur(10px);        
+        -webkit-backdrop-filter: blur(10px);
+    }
+    
+    /** Post styling */
+    .AccoladeBorder,
+    .Post-item-container,
+    .Post-item,
+    .Post-item::after,
+    div[id*="Col-Child-"] {
+        border-radius: 0.5rem;
+    }
+    
+    .Post-item .Post-item-title-wrap {
+        background: var(--bg-secondary) !important;
+        transition: background 1s ease-in-out;
+    }
+    
+    .Post-item::after {
+        display: none;
+    }
+    
+    .Post-item:hover::after {
+        display: none;
+    }
+
+    .Post-item .Post-item-title-wrap {
+        background: var(--bg-secondary) !important;
+    }
+    
+    .Post-item:hover .Post-item-title-wrap {
+        background: var(--bg-third) !important;
+    }
+    /**
+    div[id*="Col-Child-"]:hover .Post-item-title-wrap {
+        background-color: var(--bg-third) !important;
+    }*/
+}
+@-moz-document url-prefix("https://imgur.com/gallery/") {
+    :root {
+        --bg: amoled ? #000 : backgroundColor;
+        --bg-secondary: rgba(24,24,24,1);
+        --bg-third: rgba(48,48,48,1);
+        --nav-bg: amoled ? rgba(0,0,0,0.6) : rgba(backgroundColor,0.9);
+        --bg-0: rgba(24,24,24,0);
+        --shadow: 0 0 1rem rgba(0,0,0,0.9), 0 0 2rem rgba(0,0,0,0.9);
+        --show-delay: 2s;
+        --hide-delay: 0.5s;
+    }
+
+    .Gallery {
+        padding: 0;
+    }
+ 
+    .NavbarContainer-center,
+    .NavbarContainer-left > .Button,
+    ._adr_abp_container,
+    .Footer-wrapper{
+        display: none !important;
+    }
+    
+    .ad-slot {
+        margin-bottom: 0 !important;
+    }
+    .fade-out {
+        background: linear-gradient(to bottom, var(--bg-0) 0, var(--bg) 92%, var(--bg) 100%) !important;
+    }
+
+	
+	if hidePoster {
+		.Gallery-Byline {
+        	opacity: 0;
+		}
+	}
+	if hideEngagement {
+		.Gallery-EngagementBar {
+        	opacity: 0;
+		}
+	}
+	if hideMostViral {
+		.Gallery-Sidebar-Wrapper > .Top.Sticky {
+        	opacity: 0;
+		}
+	}
+	if hideTags {
+		.Gallery-Content--tag {
+        	opacity: 0;
+		}
+	}
+
+	.Gallery-Byline,
+    .Gallery-Sidebar-Wrapper > .Top.Sticky,
+    .Gallery-Content--tags,
+    .Gallery-EngagementBar {
+        transition: opacity hideTime ease-in-out;
+    }
+	
+    .Gallery-Byline:hover,
+    .Gallery-Sidebar-Wrapper > .Top.Sticky:hover,
+    .Gallery-Content--tags:hover,
+    .Gallery-EngagementBar:hover {
+        opacity: 1;
+        transition: opacity showTime ease-in-out;
+    }
+    
+    .Gallery-MainContainer {
+        padding-top: 0;
+    }
+
+    .Gallery-Title {
+        margin-bottom: 1rem;
+    }
+
+    .Gallery-ContentWrapper img,
+    .image-placeholder{
+        box-shadow: var(--shadow);
+        border-radius: 1rem;
+    }
+    
+    .Gallery-ContentWrapper .Gallery-Content--media {
+        background-color: rgba(0,0,0,0);
+    }
+ 
+    .Gallery-ContentWrapper,
+    .Gallery-Content--mediaContainer {
+        overflow: visible !important;
+    }
+    
+    .CommentsList {
+        display: flex;
+        flex-direction: column-reverse;
+        margin-bottom: 4rem;
+        margin-top: 10rem;
+    }
+}

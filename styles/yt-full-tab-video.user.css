@@ -1,0 +1,133 @@
+/* ==UserStyle==
+@name           YT Full Tab Video
+@namespace      github.com/imdevan.com/stylus/full-tab-video
+@version        1.2.0
+@description    Makes the video currently being used full tab. This is a work in progress leave a comment on github if you have any issues or suggestions :) 
+@preprocessor stylus
+@author         imdevan
+
+@var checkbox hideHeader "Hide header" 1
+@var checkbox showHeaderOnHover "Show header on hover" 1
+@var checkbox hideBelow "Hide bellow" 1
+@var checkbox hideControls "Hide controls" 0
+@var checkbox hideCursor "Hide cursor" 0
+@license        MIT
+@homepageURL    https://github.com/imdevan/userstyles
+@updateURL      https://raw.githubusercontent.com/imdevan/userstyles/main/styles/yt-full-tab-video.user.css
+==/UserStyle== */
+/* Generated from src/yt-full-tab-video.user.css by `npm run build`. Edit the source, not this file. */
+
+@-moz-document url-prefix("https://www.youtube.com/watch"), url-prefix("https://youtube.com/watch") {
+    /* Hides the scrollbar but keeps scrolling functionality */
+    *::-webkit-scrollbar {
+      display: none; /* Chrome, Safari, Opera */
+    }
+
+	* {
+		scrollbar-width: none;  /* Firefox */
+		-ms-overflow-style: none;  /* IE and Edge */
+    }
+
+    #container.style-scope.ytd-player, #ytd-player {
+        height: 100vh !important;
+        width: 100vw !important;
+        border-radius: 0px !important;
+        top: 0;
+    }
+	/**
+	div#below {
+		position: relative !important;
+		top: 0 !important;
+	}
+	*/
+	
+	#full-bleed-container {
+		height: 100vh !important;
+		max-height: 100vh !important;
+	}
+	
+    video.video-stream {
+        left: 0 !important;
+    }
+
+    ytd-page-manager {
+        margin: 0 !important;    
+    }
+
+    #player-container, #movie_player > div.html5-video-container > video {
+        position: relative;
+        right:0;
+        top: 0;
+        width: 100vw !important; 
+        height: 100% !important;
+    }
+
+    #player, #player-container-outer {
+        position: fixed !important;
+        z-index: 1000;
+        height: 100vh;
+        width: 100vw;
+        top: 0;
+        left: 0;
+        border-radius: 0 !important;
+    }
+
+    #player-container, #player-container-outer {
+        border-radius: 0 !important;
+    }
+
+    #player * {
+        padding: 0 ;
+        margin: 0 ;
+    }
+
+    .ytp-chapters-container, .ytp-chrome-bottom, .ytp-progress-bar, .ytp-chapters-container {
+        width: 100% !important;
+    }
+
+    /** Bottom controls */
+    .ytp-chrome-bottom {
+        left: 12px !important; 
+        width: calc(100% - 24px) !important; 
+    }
+
+    #contentContainer::after {
+        display:none !important;
+        width: 0px !important;
+    }
+
+    /** Hide all ad related content but the skip button */
+    .video-ads > .ytp-ad-player-overlay-layout > *:not(.ytp-ad-player-overlay-layout__skip-or-preview-container) {
+        display: none;
+    } 
+    
+	if hideHeader {
+		#masthead {
+			display: none !important;
+		}
+	} else if showHeaderOnHover { 
+		#masthead {
+			opacity: 0 !important;
+			backdrop-filter: blur(10px); /* Apply 10px blur to the background */
+			transition: opacity .5s ease-in-out;
+		}
+		#masthead:hover {
+			opacity: 1 !important;
+			transition: opacity 1s ease-in-out;
+		}
+	} 
+
+	if hideBelow {
+		#secondary,
+		#container.ytd-playlist-panel-renderer, 
+		#below {
+			display: none !important;
+		}
+	}
+	
+    /** Hide all non-video content */ 
+	#companion.style-scope.ytd-companion-slot-renderer,
+	#contentContainer::after {
+        display: none !important;
+    }
+}
