@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           YT Full Tab Video
 @namespace      github.com/imdevan.com/stylus/full-tab-video
-@version        1.2.1
+@version        1.2.2
 @description    Makes the video currently being used full tab. This is a work in progress leave a comment on github if you have any issues or suggestions :) 
 @preprocessor stylus
 @author         imdevan
@@ -76,7 +76,8 @@
         border-radius: 0 !important;
     }
 
-    #player * {
+    /** Reset spacing, but leave the player controls' own padding/margins intact */
+    #player *:not(.ytp-chrome-bottom, .ytp-chrome-bottom *) {
         padding: 0 ;
         margin: 0 ;
     }
