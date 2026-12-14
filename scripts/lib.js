@@ -52,18 +52,56 @@ export function listSources() {
 
 const IMPORT = /^([ \t]*)@import\s+(?:url\(\s*)?(["'])([^"']+)\2\s*\)?\s*;[ \t]*$/gm;
 const REMOTE = /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i;
+const USERVARS = /\/\*\s*==UserVars==([\s\S]*?)==\/UserVars==\s*\*\/[ \t]*\n?/;
 
-/** Inline local `@import "path";` lines (relative to the importing file), recursively. */
-function inline(code, file, stack) {
+/**
+ * Split a metadata block into @var/@advanced declarations: [{ name, text }].
+ * A declaration runs until the next line that starts with `@`, so multi-line
+ * `select`/`dropdown` options in `{ … }` stay together.
+ */
+export function parseVarDecls(block) {
+  const decls = [];
+  let cur = null;
+  for (const line of block.split('\n')) {
+    if (/^\s*@/.test(line)) {
+      cur = null;
+      const m = line.match(/^\s*@(?:var|advanced)\s+\S+\s+([\w-]+)/);
+      if (m) decls.push((cur = { name: m[1], lines: [line.trim()] }));
+    } else if (cur && line.trim()) {
+      cur.lines.push(line.replace(/\s+$/, ''));
+    }
+  }
+  return decls.map(({ name, lines }) => ({ name, text: lines.join('\n') }));
+}
+
+const norm = (t) => t.replace(/\s+/g, ' ').trim();
+
+/**
+ * Inline local `@import "path";` lines (relative to the importing file), recursively.
+ * A partial's `/* ==UserVars== … ==/UserVars== *\/` block is removed from the body and its
+ * declarations are added to `vars` (a Map name → { text, from }).
+ */
+function inline(code, file, stack, vars) {
   return code.replace(IMPORT, (line, indent, _q, target) => {
     if (REMOTE.test(target)) return line; // url imports stay as they are
     const path = resolve(dirname(file), target);
     const rel = relative(ROOT, path);
     if (!existsSync(path)) throw new Error(`${relative(ROOT, file)}: @import "${target}" not found (${rel})`);
     if (stack.includes(path)) throw new Error(`import cycle: ${[...stack, path].map((p) => relative(ROOT, p)).join(' → ')}`);
-    const text = readFileSync(path, 'utf8');
+    let text = readFileSync(path, 'utf8');
     if (/==UserStyle==/.test(text)) throw new Error(`${rel}: partials must not have a ==UserStyle== block`);
-    const body = inline(text, path, [...stack, path]).replace(/\s+$/, '');
+    const vm = text.match(USERVARS);
+    if (vm) {
+      text = text.slice(0, vm.index) + text.slice(vm.index + vm[0].length);
+      for (const d of parseVarDecls(vm[1])) {
+        const prev = vars.get(d.name);
+        if (!prev) vars.set(d.name, { text: d.text, from: rel });
+        else if (norm(prev.text) !== norm(d.text)) {
+          throw new Error(`@var ${d.name} is declared differently in ${prev.from} and ${rel}`);
+        }
+      }
+    }
+    const body = inline(text, path, [...stack, path], vars).replace(/^\s+|\s+$/g, '');
     return body.split('\n').map((l) => (l ? indent + l : l)).join('\n');
   });
 }
@@ -87,13 +125,17 @@ export function compile({ slug, file, path }) {
   const m = code.match(/\/\*\s*==UserStyle==([\s\S]*?)==\/UserStyle==\s*\*\//);
   if (!m) throw new Error(`src/${file}: missing /* ==UserStyle== ... ==/UserStyle== */ block`);
   const { meta } = parseUserCSS(code);
+  const vars = new Map();
+  const body = inline(code.slice(m.index + m[0].length), path, [path], vars);
+  // Vars from partials go into the header, unless the style declares the same name itself (it wins).
+  const own = new Set(parseVarDecls(m[1]).map((d) => d.name));
+  const hoisted = [...vars].filter(([name]) => !own.has(name)).map(([, v]) => `${v.text}\n`);
   const missing = Object.entries(defaultMeta(slug)).filter(([k]) => !(k in meta));
   const pad = (k) => `@${k}`.padEnd(16);
   const header = m[0].replace(
     /==\/UserStyle==/,
-    `${missing.map(([k, v]) => `${pad(k)}${v}\n`).join('')}==/UserStyle==`,
+    `${missing.map(([k, v]) => `${pad(k)}${v}\n`).join('')}${hoisted.join('')}==/UserStyle==`,
   );
-  const body = inline(code.slice(m.index + m[0].length), path, [path]);
   return `${code.slice(0, m.index)}${header}\n/* Generated from src/${file} by \`npm run build\`. Edit the source, not this file. */\n${body.replace(/^\n+/, '\n')}`;
 }
 

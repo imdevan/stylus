@@ -1,4 +1,4 @@
-import { parseUserCSS } from './lib.js';
+import { parseUserCSS, parseVarDecls } from './lib.js';
 import { buildAll, orphans } from './build.js';
 
 // Mirrors what userstyles.world requires (ValidateCode): name, namespace,
@@ -22,6 +22,10 @@ for (const { src: { file }, code, changed } of built) {
   if (meta.name && meta.name.length > 50) errs.push('@name longer than 50 chars (USW limit)');
   if (meta.description && meta.description.length > 160) errs.push('@description longer than 160 chars (USW limit)');
   if (!/@-moz-document\s/.test(body)) errs.push('no @-moz-document section (USW requires one)');
+  const header = code.match(/==UserStyle==([\s\S]*?)==\/UserStyle==/)?.[1] ?? '';
+  const names = parseVarDecls(header).map((d) => d.name);
+  const dupes = [...new Set(names.filter((n, i) => names.indexOf(n) !== i))];
+  if (dupes.length) errs.push(`@var declared more than once: ${dupes.join(', ')}`);
   const pre = meta.preprocessor ?? 'default';
   if (!['default', 'uso', 'stylus', 'less'].includes(pre)) errs.push(`unknown @preprocessor "${pre}"`);
   if (pre === 'default') {

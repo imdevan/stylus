@@ -40,6 +40,25 @@ Put shared code in `src/_shared/` and import it with a relative path, usually in
 Partials can import other partials. Remote imports (`@import url(https://…)`) are left as they are.
 A missing file or an import cycle stops the build with an error.
 
+### Sharing user options (`@var`)
+A partial can declare the `@var` options it uses in a `==UserVars==` block. When a style imports the partial,
+the build moves those declarations into the style's `==UserStyle==` header:
+```css
+/* src/_shared/player.css */
+/* ==UserVars==
+@var checkbox hideHeader "Hide header" 1
+@var checkbox hideCursor "Hide cursor" 0
+==/UserVars== */
+if hideHeader
+  header
+    display none
+```
+- A partial can hold only a `==UserVars==` block. Importing it adds the options and no CSS.
+- If two partials declare the same var identically, it's added once. If the declarations differ, the build stops with an error.
+- A `@var` in the style's own header wins over a partial's declaration with the same name. Use this to change a default for one style.
+- `checkbox`/`select` vars can only switch rules on and off with `@preprocessor stylus` or `less`. With `default`, a var is only a CSS custom property (`var(--hideHeader)`).
+  Make sure the style uses the preprocessor that its partials are written for.
+
 ```sh
 npm run build              # src/ → styles/
 npm run build -- --bump    # also patch-bump @version for styles whose output changed
