@@ -4,7 +4,7 @@
   "type": "module",
   "description": "My userstyles: stored in git, tested with Stylus live reload, published to userstyles.world",
   "config": {
-    "github": "imdevan/stylus-dev",
+    "github": "imdevan/stylus",
     "branch": "main",
     "port": 5173
   },
