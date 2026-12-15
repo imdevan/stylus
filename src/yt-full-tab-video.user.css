@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           YT Full Tab Video
 @namespace      github.com/imdevan.com/stylus/full-tab-video
-@version        1.2.2
+@version        1.2.3
 @description    Makes the video currently being used full tab. This is a work in progress leave a comment on github if you have any issues or suggestions :) 
 @preprocessor stylus
 @author         imdevan
@@ -112,8 +112,17 @@
 		#below {
 			display: none !important;
 		}
+	} else {
+		/** Scroll the video away with the page. #full-bleed-container (100vh)
+		    already reserves the space, so the content sits right below it */
+		#player, #player-container-outer {
+			position: absolute !important;
+			top: 0 !important;
+			left: 0 !important;
+			width: 100vw !important;
+		}
 	}
-	
+
     /** Hide all non-video content */ 
 	#companion.style-scope.ytd-companion-slot-renderer,
 	#contentContainer::after {
