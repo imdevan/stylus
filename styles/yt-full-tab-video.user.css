@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           YT Full Tab Video
 @namespace      github.com/imdevan.com/stylus/full-tab-video
-@version        1.2.4
+@version        1.2.5
 @description    Makes the video currently being used full tab. This is a work in progress leave a comment on github if you have any issues or suggestions :) 
 @preprocessor stylus
 @author         imdevan
@@ -134,10 +134,11 @@
 			width: 100vw !important;
 		}
 
-		/** Ambient mode's glow is drawn larger than the player and would
-		    cover the title and comments under the video */
-		#cinematics-container, #cinematics {
-			display: none !important;
+		/** Ambient mode's glow is drawn larger than the player: lift the
+		    content above the player so the glow sits behind it */
+		#below, #secondary {
+			position: relative !important;
+			z-index: 1001 !important;
 		}
 	}
 
