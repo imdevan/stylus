@@ -1,0 +1,153 @@
+/* ==UserStyle==
+@name           Rover Dark Mode
+@version        1.0.0
+@description    Dark mode for all of rover.com: search, sitter profiles, inbox, calendar, bookings and account pages. Photos, maps and video keep their real colors.
+@preprocessor   stylus
+
+@var range    strength    "Darkness (lower = softer greys)" [0.9, 0.8, 1, 0.01, '']
+@var checkbox dimPhotos   "Dim photos slightly"            0
+@var checkbox noShadows   "Remove shadows (they turn into light glows)" 1
+==/UserStyle== */
+
+i = !important
+
+/* Filters are built as plain strings so Stylus doesn't mistake the CSS
+   invert()/contrast() filter functions for its own color functions. */
+restore = 1 / (2 * strength - 1)
+page-filter = unquote('invert(' + strength + ') hue-rotate(180deg)')
+media-filter = unquote('hue-rotate(180deg) invert(1) contrast(' + restore + ')' + (dimPhotos ? ' brightness(0.92)' : ''))
+
+/*
+  How it works: Rover is styled with styled-components (hashed class names, no
+  CSS variables), so its colors can't be remapped one by one. Instead the whole
+  page is inverted and hue-rotated back, which turns white into dark grey and
+  keeps brand blue/green their own hue. Real-world media (photos, video, maps,
+  CSS background images) gets the exact inverse filter so it looks normal.
+*/
+
+@-moz-document domain("rover.com") {
+
+  /* Some pages leave body/root transparent over a white canvas: make sure the
+     inverted base is solid so nothing flashes bright at the edges. */
+  body {
+    background-color: #fff
+  }
+
+  /* ---- Media: undo the page filter exactly so photos keep true colors ----
+     The page applies invert(s) then hue-rotate(180deg). invert(s) maps a value
+     x to s + (1 - 2s)x, so its inverse is invert(1) followed by
+     contrast(1 / (2s - 1)). A plain invert(1) (what most invert-based dark
+     styles do) leaves photos at ~80% contrast with grey blacks: washed out. */
+  html {
+    background: #fff i
+    filter: page-filter i
+  }
+
+  img,
+  video,
+  canvas,
+  iframe,
+  embed,
+  object,
+  svg image,
+  [style*="background-image"],
+  [style*="background: url"] {
+    filter: media-filter i
+  }
+
+  /* SVG files used as <img> are icons and illustrations drawn on white:
+     let them follow their container like inline icons do */
+  img[src$=".svg"] {
+    filter: none i
+  }
+
+  /* Never correct twice: media nested inside an already corrected box */
+  [style*="background-image"] img,
+  [style*="background-image"] video,
+  [style*="background-image"] [style*="background-image"],
+  [style*="background: url"] img {
+    filter: none i
+  }
+
+  /* ---- Heroes: keep Rover's own artwork (green plaid, seasonal art) ----
+     These sections use CSS background images set by hashed classes, which no
+     selector can find, so the whole hero is restored to its original colors. */
+
+  /* The home page header is transparent and sits over the hero (white logo,
+     white icons), so it is restored together with it, except while one of its
+     menus is open: then it is a white panel and gets normal dark mode. */
+  [data-qa-id="home-page-hero"],
+  [data-qa-id="condensed-hero"],
+  #app:has([data-qa-id="home-page-hero"]) > header:not(:has([aria-expanded="true"])) {
+    filter: media-filter i
+  }
+  [data-qa-id="home-page-hero"] *,
+  [data-qa-id="condensed-hero"] *,
+  #app:has([data-qa-id="home-page-hero"]) > header:not(:has([aria-expanded="true"])) * {
+    filter: none i
+  }
+
+  /* ...but the white search card inside the hero goes dark again */
+  [data-qa-id="home-page-hero"] [data-testid="homepage-search-box-container"],
+  [data-qa-id="home-page-hero"] [data-testid="narrow-device-search-box"] {
+    filter: page-filter i
+  }
+  [data-testid="homepage-search-box-container"] img:not([src$=".svg"]),
+  [data-testid="narrow-device-search-box"] img:not([src$=".svg"]) {
+    filter: media-filter i
+  }
+
+  /* Home page service cards (Boarding, Grooming, Training...): their photos
+     are empty boxes with a CSS background image. The empty boxes that are a
+     first child are colored icon chips, so skip those. */
+  [class*="HomePageLayout"] [class*="Box__StyledBox"]:empty:not(:first-child):not([data-qa-id="home-page-hero"] *):not(header *) {
+    filter: media-filter i
+  }
+
+  /* Maps (Google Maps on search, Mapbox/Leaflet elsewhere): correct the whole
+     container once and leave its tiles/markers alone. */
+  .gm-style,
+  .mapboxgl-map,
+  .leaflet-container {
+    filter: media-filter i
+  }
+  .gm-style img, .gm-style canvas, .gm-style iframe, .gm-style [style*="background-image"],
+  .mapboxgl-map img, .mapboxgl-map canvas,
+  .leaflet-container img, .leaflet-container canvas {
+    filter: none i
+  }
+
+  /* ---- Shadows: black shadows become white glows after inversion ---- */
+  if noShadows {
+    *,
+    *::before,
+    *::after {
+      box-shadow: none i
+      text-shadow: none i
+    }
+    /* keep separation on floating layers (menus, modals, popovers, toasts)
+       with a hairline instead of the shadow */
+    [role="dialog"],
+    [role="menu"],
+    [role="listbox"],
+    [role="tooltip"],
+    [data-qa-id="notifications-center-dropdown"] {
+      outline: 1px solid rgba(0, 0, 0, 0.18) i
+    }
+  }
+
+  /* Keyboard focus rings must stay visible */
+  :focus-visible {
+    outline: 2px solid #2e67d1 i
+    outline-offset: 2px
+  }
+
+  /* Scrollbars (rendered inside the filter, so use light-theme colors) */
+  * {
+    scrollbar-color: #c8c9cd transparent
+  }
+
+  ::selection {
+    background: #c5d5f2
+  }
+}
