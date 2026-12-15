@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           YT Full Tab Video
 @namespace      github.com/imdevan.com/stylus/full-tab-video
-@version        1.2.5
+@version        1.2.6
 @description    Makes the video currently being used full tab. This is a work in progress leave a comment on github if you have any issues or suggestions :) 
 @preprocessor stylus
 @author         imdevan
@@ -11,6 +11,7 @@
 @var checkbox hideBelow "Hide bellow" 1
 @var checkbox hideControls "Hide controls" 0
 @var checkbox hideCursor "Hide cursor" 0
+@var select videoPosition "Video fill position" ["top:Top*", "center:Center", "bottom:Bottom", "left:Left", "right:Right"]
 ==/UserStyle== */
 
 @-moz-document url-prefix("https://www.youtube.com/watch"), url-prefix("https://youtube.com/watch") {
@@ -48,6 +49,15 @@
         top: 0;
         width: 100vw !important; 
         height: 100% !important;
+    }
+
+    /** Fill the player and choose which part of the video stays in view
+        when it's cropped */
+    #movie_player > div.html5-video-container > video {
+        height: 100vh !important;
+        top: 0 !important;
+        object-fit: cover !important;
+        object-position: videoPosition !important;
     }
 
     #player, #player-container-outer {
