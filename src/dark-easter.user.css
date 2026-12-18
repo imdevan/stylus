@@ -1,0 +1,379 @@
+/* ==UserStyle==
+@name           Dark Easter
+@version        1.0.0
+@description    Classy stylish, designery dark mode for easterswing.org
+@preprocessor   stylus
+
+@var color    ink        "Background"                  #121017
+@var color    surface    "Raised sections (footer, bands)" #1b1822
+@var color    paper      "Text"                         #ece6dc
+@var color    accent     "Accent (links, buttons)"      #c3a2f2
+@var color    teal       "Second accent"                #5fd0c8
+@var checkbox lightLogo  "Ivory logo (the purple one is hard to see on dark)" 1
+@var checkbox dimPhotos  "Dim photos slightly"          1
+==/UserStyle== */
+
+i = !important
+
+/*
+  How it works: easterswing.org is a Squarespace 7.1 site. Every color on it is
+  derived from five palette triples on :root (--white-hsl, --black-hsl,
+  --accent-hsl, --lightAccent-hsl, --darkAccent-hsl), and each section theme
+  (white, light, black...) only picks which triple goes where. Swapping the
+  triples re-colors the whole site coherently, with no per-element patching.
+*/
+
+/* "h, s%, l%": the format Squarespace's hsla(var(--x-hsl), 1) expects */
+triple(c)
+  unquote('' + round(unit(hue(c), '')) + ', ' + round(saturation(c), 1) + ', ' + round(lightness(c), 1))
+
+/* Same color, lightness shifted (for hovers and hairlines) */
+shade(c, amount)
+  triple(lighten(c, amount))
+
+@-moz-document domain("easterswing.org") {
+
+  /* ---- Palette: light themes (white, light, unset) become ink on paper ---- */
+  :root {
+    color-scheme: dark;
+
+    --white-hsl: triple(ink) i;            /* page background */
+    --black-hsl: triple(paper) i;          /* body text, headings */
+    --accent-hsl: triple(accent) i;        /* primary buttons, accent text */
+    --safeDarkAccent-hsl: triple(accent) i;/* links, buttons on light themes */
+    --darkAccent-hsl: shade(accent, 35%) i;/* site title, nav links */
+    --lightAccent-hsl: triple(teal) i;     /* borders, links on dark bands */
+    --safeLightAccent-hsl: triple(paper) i;
+
+    /* Text sitting on top of accent / paper fills */
+    --safeInverseAccent-hsl: triple(ink) i;
+    --safeInverseDarkAccent-hsl: triple(ink) i;
+    --safeInverseLightAccent-hsl: triple(ink) i;
+
+    --sqsp-palette-lightest-color: ink i;
+    --sqsp-palette-darkest-color: paper i;
+    --sqsp-palette-accent-color: accent i;
+    --sqsp-palette-light-color: teal i;
+    --sqsp-palette-dark-color: lighten(accent, 35%) i;
+  }
+
+  /* ---- Dark themes (black, dark...) were already dark: keep them dark, as a
+     slightly raised band so the page keeps its rhythm instead of flipping to
+     ivory. Set on the section itself, where its theme variables resolve. ---- */
+  [data-section-theme^="black"],
+  [data-section-theme^="dark"],
+  [data-section-theme="bright-inverse"] {
+    --black-hsl: triple(surface) i;
+    --white-hsl: triple(paper) i;
+    --darkAccent-hsl: triple(surface) i;
+    --safeLightAccent-hsl: triple(accent) i;
+    --safeInverseLightAccent-hsl: triple(ink) i;
+  }
+
+  /* ---- Base ---- */
+  html,
+  body {
+    background: ink i;
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(accent, .35);
+    color: paper;
+  }
+
+  * {
+    scrollbar-color: rgba(paper, .18) transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid accent i;
+    outline-offset: 3px;
+  }
+
+  /* ---- Header: a quiet glass bar with a hairline instead of a white slab ---- */
+  .header .header-background-solid {
+    background-color: rgba(ink, .86) i;
+    backdrop-filter: saturate(140%) blur(14px);
+  }
+  .header {
+    box-shadow: 0 1px 0 rgba(paper, .07);
+  }
+  .header-announcement-bar-wrapper .header-dropshadow {
+    box-shadow: none i;
+  }
+
+  .header-nav-item > a,
+  .header-nav-folder-title {
+    transition: color .2s ease, opacity .2s ease;
+  }
+  .header-nav-item > a:hover,
+  .header-nav-folder-title:hover {
+    color: accent i;
+  }
+
+  /* Dropdown menus: floating dark cards */
+  .header-nav-folder-content {
+    background-color: surface i;
+    border: 1px solid rgba(paper, .08);
+    border-radius: 10px;
+    box-shadow: 0 18px 40px -12px rgba(#000, .6);
+    padding: 10px 6px i;
+  }
+  .header-nav-folder-item a {
+    border-radius: 6px;
+    transition: background-color .15s ease, color .15s ease;
+  }
+  .header-nav-folder-item a:hover {
+    background-color: rgba(accent, .1);
+    color: accent i;
+  }
+
+  /* Mobile menu overlay */
+  .header-menu-bg {
+    background-color: ink i;
+  }
+
+  if lightLogo {
+    .header-title-logo img {
+      filter: brightness(0) invert(.92) sepia(.15);
+    }
+  }
+
+  /* ---- Typography ---- */
+  h1, h2, h3 {
+    letter-spacing: -.01em;
+  }
+
+  /* Links in text: soft accent with an understated underline */
+  .sqs-html-content a,
+  p a {
+    color: accent i;
+    text-decoration-color: rgba(accent, .4) i;
+    text-underline-offset: .2em;
+    text-decoration-thickness: 1px;
+    transition: text-decoration-color .2s ease, color .2s ease;
+  }
+  .sqs-html-content a:hover,
+  p a:hover {
+    color: lighten(accent, 15%) i;
+    text-decoration-color: currentColor i;
+  }
+
+  hr,
+  .horizontalrule-block hr {
+    background-color: rgba(paper, .12) i;
+    border-color: rgba(paper, .12) i;
+  }
+
+  /* ---- Buttons ---- */
+  .sqs-button-element--primary,
+  .sqs-button-element--secondary,
+  .sqs-button-element--tertiary,
+  .header-actions-action--cta a,
+  .btn {
+    transition: background-color .2s ease, color .2s ease, box-shadow .25s ease, transform .2s ease i;
+  }
+  .sqs-button-element--primary:hover,
+  .header-actions-action--cta a:hover {
+    box-shadow: 0 8px 24px -8px rgba(accent, .55);
+    transform: translateY(-1px);
+    opacity: 1 i;
+  }
+
+  /* ---- Media ---- */
+  if dimPhotos {
+    .sqs-image img,
+    .sqs-block-image img,
+    .section-background img,
+    .user-items-list img,
+    .gallery img {
+      filter: brightness(.88) contrast(1.04);
+      transition: filter .3s ease;
+    }
+    .sqs-image img:hover,
+    .sqs-block-image img:hover,
+    .user-items-list img:hover,
+    .gallery img:hover {
+      filter: none;
+    }
+  }
+
+  /* Sponsor logos drawn for a white page (transparent PNG, dark artwork) vanish
+     on ink: set them on a lavender disc. Matched by file name, since the block
+     has no alt text or unique class. The box is made square (sized by the
+     block's height, centered) so the radius gives a circle, and the padding
+     keeps the artwork's corners inside it. */
+  img[src*="SSDC"],
+  img[data-src*="SSDC"] {
+    background-color: accent i;
+    aspect-ratio: 1 / 1 i;
+    width: auto i;
+    height: 100% i;
+    max-width: 100% i;
+    margin: 0 auto i;
+    display: block i;
+    object-fit: contain i;
+    padding: 14% i;
+    box-sizing: border-box i;
+    border-radius: 50% i;
+    box-shadow: 0 12px 30px -14px rgba(#000, .6) i;
+    filter: none i;
+  }
+
+  /* Hero image overlays were white washes: make them ink, a touch deeper */
+  .section-background-overlay {
+    background-color: ink i;
+  }
+
+  /* Carousel cards and list items: subtle raised cards */
+  .user-items-list-carousel__media,
+  .list-item-media-inner,
+  .sqs-image-content {
+    border-radius: 6px;
+  }
+
+  /* ---- Forms ---- */
+  input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    background-color: rgba(paper, .04) i;
+    border: 1px solid rgba(paper, .16) i;
+    color: paper i;
+    border-radius: 6px;
+  }
+  input:focus,
+  textarea:focus,
+  select:focus {
+    border-color: accent i;
+  }
+  ::placeholder {
+    color: rgba(paper, .45) i;
+  }
+
+  /* ---- Footer ---- */
+  #footer-sections {
+    border-top: 1px solid rgba(paper, .07);
+  }
+
+  /* ---- Constant Contact signup form ----
+     Not an iframe: their script renders plain HTML into .ctct-inline-form
+     (after the footer) and injects a <style> with the form's own colors,
+     hence the !important. Turned into a compact dark card. */
+  .ctct-inline-form {
+    background: ink i;
+    padding: 28px var(--sqs-site-gutter, 4vw) 40px;
+  }
+
+  .ctct-inline-form .ctct-form-embed {
+    max-width: 440px i;
+    margin: 0 auto i;
+  }
+
+  .ctct-inline-form .ctct-form-defaults {
+    background-color: surface i;
+    color: paper i;
+    border: 1px solid rgba(paper, .08) i;
+    border-radius: 12px i;
+    padding: 20px 22px 16px i;
+    box-shadow: 0 18px 40px -18px rgba(#000, .6) i;
+  }
+
+  .ctct-inline-form .ctct-form-header {
+    color: paper i;
+    font-size: 1.15rem i;
+    line-height: 1.3 i;
+    margin: 0 0 4px i;
+    letter-spacing: -.01em;
+  }
+
+  .ctct-inline-form .ctct-form-text,
+  .ctct-inline-form .ctct-form-text * {
+    color: rgba(paper, .7) i;
+    font-size: .85rem i;
+    line-height: 1.45 i;
+    margin-bottom: 12px i;
+  }
+
+  .ctct-inline-form .ctct-form-field {
+    margin: 0 0 10px i;
+  }
+
+  .ctct-inline-form .ctct-form-label,
+  .ctct-inline-form .ctct-form-listname,
+  .ctct-inline-form .ctct-form-checkbox-label,
+  .ctct-inline-form .ctct-form-lists-legend {
+    color: rgba(paper, .75) i;
+    font-size: .75rem i;
+    letter-spacing: .02em;
+    margin-bottom: 4px i;
+  }
+
+  .ctct-inline-form .ctct-form-element {
+    height: auto i;
+    min-height: 0 i;
+    padding: 8px 10px i;
+    font-size: .9rem i;
+    line-height: 1.3 i;
+    background-color: rgba(paper, .04) i;
+    border: 1px solid rgba(paper, .16) i;
+    border-radius: 6px i;
+    color: paper i;
+    box-shadow: none i;
+  }
+  .ctct-inline-form .ctct-form-element:focus {
+    border-color: accent i;
+    outline: none i;
+  }
+
+  .ctct-inline-form .ctct-form-button {
+    width: 100% i;
+    padding: 9px 16px i;
+    font-size: .9rem i;
+    font-weight: 600 i;
+    background-color: accent i;
+    border: 1px solid accent i;
+    color: ink i;
+    border-radius: 999px i;
+    margin-top: 4px i;
+    cursor: pointer;
+    transition: background-color .2s ease, box-shadow .25s ease;
+  }
+  .ctct-inline-form .ctct-form-button:hover {
+    background-color: lighten(accent, 10%) i;
+    border-color: lighten(accent, 10%) i;
+    box-shadow: 0 8px 24px -8px rgba(accent, .55) i;
+  }
+
+  /* Fine print, "Powered by Constant Contact" */
+  .ctct-inline-form .ctct-gdpr-text,
+  .ctct-inline-form .ctct-form-footer,
+  .ctct-inline-form .ctct-form-footer * {
+    color: rgba(paper, .45) i;
+    font-size: .7rem i;
+    line-height: 1.4 i;
+  }
+  .ctct-inline-form .ctct-gdpr-text a,
+  .ctct-inline-form .ctct-form-footer a {
+    color: rgba(accent, .8) i;
+  }
+  .ctct-inline-form .ctct-form-footer {
+    margin-top: 8px i;
+  }
+  .ctct-inline-form .ctct-form-footer-img {
+    max-height: 14px i;
+    width: auto i;
+    opacity: .4;
+    filter: brightness(0) invert(1);
+  }
+
+  .ctct-inline-form .ctct-form-success .ctct-form-header,
+  .ctct-inline-form .ctct-form-success * {
+    color: paper i;
+  }
+}
