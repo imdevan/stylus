@@ -1,0 +1,150 @@
+/* ==UserStyle==
+@name           Amazon Blank
+@version        1.0.0
+@description    STFU for amazon.com. Blank home. Only search results. Zen mode.
+@namespace      github.com/imdevan/stylus/amazon-blank
+@preprocessor   stylus
+
+@var checkbox  hide-home    'Blank home page'              1
+@var checkbox  hide-subnav  'Hide sub nav'                 1
+@var checkbox  hide-ads     'Hide sponsored & banner ads'  1
+@author         imdevan
+@license        MIT
+@homepageURL    https://github.com/imdevan/stylus
+@updateURL      https://raw.githubusercontent.com/imdevan/stylus/main/styles/amazon-blank.user.css
+==/UserStyle== */
+/* Generated from src/amazon-blank.user.css by `npm run build`. Edit the source, not this file. */
+
+/* Shared code: @import "./_shared/<file>.css"; (inlined by npm run build) */
+
+/* ---------------------------------------------------------------------------
+ * Everywhere: drop nav promos
+ * ------------------------------------------------------------------------- */
+@-moz-document domain("amazon.com") {
+  if hide-subnav {
+    #nav-main,                  /* secondary nav bar ("All", deals, prime...) */
+    #nav-subnav,                /* department sub-nav */
+    #nav-progressive-subnav,
+    #nav-xshop-container {
+      display: none !important;
+    }
+  }
+
+  #nav-swmslot,                 /* promo banner next to the search bar */
+  #nav-upnav,                   /* banner above the nav */
+  #rhf,                         /* "your browsing history" footer */
+  .rhf-frame,
+  #navFooter .navFooterVerticalColumn,
+  #navFooter .navFooterMoreOnAmazon,
+  #navFooter .navFooterLine:not(.navFooterLinkLine),
+  #navFooter .navAccessibility + table {
+    display: none !important;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Home: blank. Only the header (search + sub nav) survives.
+ * Matches /, /ref=nav_logo, /?ref_=..., etc.
+ * ------------------------------------------------------------------------- */
+@-moz-document regexp("https?://(www\\.)?amazon\\.com/?(ref=[^/?#]*)?([?#].*)?") {
+  if hide-home {
+    /* everything in the page except the header */
+    #a-page > *:not(header):not(#navbar-main):not(#navbar):not(#nav-main):not(#nav-subnav),
+    #pageContent,
+    #navFooter,
+    #navBackToTop {
+      display: none !important;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #fff;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Ads: sponsored results, sponsored brands, banners, video ads (all pages)
+ * ------------------------------------------------------------------------- */
+@-moz-document domain("amazon.com") {
+  if hide-ads {
+    /* sponsored products in search results */
+    .AdHolder,
+    [data-component-type="sp-sponsored-result"],
+    .s-result-item:has(.puis-sponsored-label-text),
+    .s-result-item:has(.s-sponsored-label-text),
+    .s-result-item:has(.puis-label-popover-default),
+    .s-result-item:has([aria-label="Sponsored"]),
+    .s-result-item:has([aria-label^="View Sponsored"]),
+
+    /* sponsored brands / video / banners in search */
+    [data-component-type="s-ads-metrics"],
+    [data-component-type="sbv-video-single-product"],
+    [data-component-type*="sponsored"],
+    [cel_widget_id*="sp-sponsored"],
+    [cel_widget_id*="MAIN-VIDEO"],
+    [cel_widget_id*="MAIN-TOP_BANNER"],
+    [cel_widget_id*="FEATURED_ASINS"],
+    [cel_widget_id*="loom-desktop"],
+    [data-cel-widget*="loom-desktop"],
+    [cel_widget_id*="sb-themed"],
+    [cel_widget_id*="multi-brand"],
+    .sbv-video,
+    .sbx-desktop,
+    .s-brand-ad,
+    #percolate-ui-ilm_div,
+
+    /* sponsored carousels & ad slots on product / other pages */
+    [cel_widget_id*="sp_detail"],
+    [data-cel-widget*="sp_detail"],
+    [cel_widget_id*="sponsored"],
+    [data-cel-widget*="sponsored"],
+    [cel_widget_id*="adplacements"],
+    [data-cel-widget*="adplacements"],
+    [id^="sp_detail"],
+    [id*="sponsored-products"],
+    [id^="ape_"],                    /* ad placement iframes */
+    [id^="ad-endcap"],
+    #ad-feedback,
+    #ad-display-center-1,
+    #dp-ads-center-promo_feature_div,
+    #dp-ads-middle_feature_div,
+    #dp-ads-middle-3p_feature_div,
+    #amsDetailRight_feature_div,
+    #hqpWrapper,
+    #nav-swmslot,
+    .ad-background,
+    .amzn-safe-frame-container,
+    .sp_desktop_sponsored_label,
+    [data-ad-id],
+    [data-ad-placement],
+    iframe[src*="/aax2/"],
+    iframe[id*="_ad_"] {
+      display: none !important;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ * Search results: only the organic results (ads handled above)
+ * ------------------------------------------------------------------------- */
+@-moz-document url-prefix("https://www.amazon.com/s?"), url-prefix("https://www.amazon.com/s/"), url-prefix("https://amazon.com/s?") {
+  /* carousels / widgets mixed into results ("Highly rated", "Editorial picks"...) */
+  [data-component-type="s-searchgrid-carousel"],
+  .s-result-item.s-widget,
+  .s-result-item:has(.a-carousel-container),
+  .s-result-item:has([data-component-type="s-impression-logger"] .a-carousel),
+  [cel_widget_id*="MAIN-SHOPPING_ADVISER"],
+  [data-cel-widget*="MAIN-SHOPPING_ADVISER"],
+  .s-shopping-adviser,
+
+  /* "related searches" / "need help?" / footer fluff */
+  [cel_widget_id*="MAIN-FEEDBACK"],
+  [cel_widget_id*="RIGHT-"],
+  [cel_widget_id*="BOTTOM-"],
+  [data-cel-widget*="MAIN-FEEDBACK"],
+  .s-result-list-placeholder,
+  #navFooter .navFooterVerticalColumn {
+    display: none !important;
+  }
+}
