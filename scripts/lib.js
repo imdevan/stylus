@@ -77,6 +77,18 @@ export function parseVarDecls(block) {
 const norm = (t) => t.replace(/\s+/g, ' ').trim();
 
 /**
+ * Under a tab-indented import, turn the partial's leading spaces into tabs (one per indent level).
+ * Stylus can't parse some tab-then-spaces mixes, e.g. `\t* {` followed by `\t  prop: value`.
+ */
+function reindent(text, indent) {
+  if (!indent.includes('\t')) return text;
+  const widths = text.split('\n').map((l) => l.match(/^ */)[0].length).filter(Boolean);
+  if (!widths.length) return text;
+  const unit = Math.min(...widths);
+  return text.replace(/^ +/gm, (sp) => '\t'.repeat(Math.floor(sp.length / unit)) + ' '.repeat(sp.length % unit));
+}
+
+/**
  * Inline local `@import "path";` lines (relative to the importing file), recursively.
  * A partial's `/* ==UserVars== … ==/UserVars== *\/` block is removed from the body and its
  * declarations are added to `vars` (a Map name → { text, from }).
@@ -101,7 +113,7 @@ function inline(code, file, stack, vars) {
         }
       }
     }
-    const body = inline(text, path, [...stack, path], vars).replace(/^\s+|\s+$/g, '');
+    const body = reindent(inline(text, path, [...stack, path], vars).replace(/^\s+|\s+$/g, ''), indent);
     return body.split('\n').map((l) => (l ? indent + l : l)).join('\n');
   });
 }

@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Minimal LinkedIn
 @namespace      github.com/imdevan/stylus/minimal-linkedin
-@version        1.2.2
+@version        1.2.3
 @description    My take on a minimal linkedin design. WIP
 
 @preprocessor stylus
@@ -72,13 +72,13 @@ i = !important
 	
 	
 	/* Hide scrollbars but keep scrolling. Import inside an @-moz-document block:
-	   @import "./_shared/hide-scrollbar.css"; */
+		 @import "./_shared/hide-scrollbar.css"; */
 	*::-webkit-scrollbar {
-	  display: none !important; /* Chrome, Safari, Opera */
+		display: none !important; /* Chrome, Safari, Opera */
 	}
 	* {
-	  scrollbar-width: none !important; /* Firefox */
-	  -ms-overflow-style: none !important; /* IE and Edge */
+		scrollbar-width: none !important; /* Firefox */
+		-ms-overflow-style: none !important; /* IE and Edge */
 	}
 	
 	#main {
