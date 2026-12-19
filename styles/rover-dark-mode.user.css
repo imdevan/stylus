@@ -1,11 +1,13 @@
 /* ==UserStyle==
 @name           Rover Dark Mode
-@version        1.0.0
+@version        1.0.1
 @description    Dark mode for all of rover.com: search, sitter profiles, inbox, calendar, bookings and account pages. Photos, maps and video keep their real colors.
 @preprocessor   stylus
 
 @var range    strength    "Darkness (lower = softer greys)" [0.9, 0.8, 1, 0.01, '']
 @var checkbox dimPhotos   "Dim photos slightly"            0
+@var checkbox darkMap     "Dark map on search, with vivid parks and water (off = Rover's original light map)" 1
+@var checkbox trueEmoji   "Emoji in their real colors (text is redrawn light instead of inverted)" 1
 @var checkbox noShadows   "Remove shadows (they turn into light glows)" 1
 @namespace      github.com/imdevan/stylus
 @author         imdevan
@@ -22,6 +24,14 @@ i = !important
 restore = 1 / (2 * strength - 1)
 page-filter = unquote('invert(' + strength + ') hue-rotate(180deg)')
 media-filter = unquote('hue-rotate(180deg) invert(1) contrast(' + restore + ')' + (dimPhotos ? ' brightness(0.92)' : ''))
+/* Dark map: the map does its own inversion, boosts color AFTER inverting
+   (Rover's pale pastels go muddy if saturated first), then cancels the page
+   filter. Without this, parks and water come out flat grey-teal. */
+undo-page = 'hue-rotate(180deg) invert(1) contrast(' + restore + ')'
+/* Light text color for un-inverted text: the same lightness the page filter
+   would give (invert(s) maps lightness l to s - (2s - 1) * l), hue kept */
+text-fill = unquote('hsl(from currentColor h s calc(' + (strength * 100) + ' - ' + (2 * strength - 1) + ' * l))')
+map-filter = darkMap ? unquote('invert(' + strength + ') hue-rotate(180deg) saturate(6) ' + undo-page) : media-filter
 
 /*
   How it works: Rover is styled with styled-components (hashed class names, no
@@ -75,6 +85,44 @@ media-filter = unquote('hue-rotate(180deg) invert(1) contrast(' + restore + ')' 
     filter: none i
   }
 
+  /* ---- Emoji: keep their real colors ----
+     Emoji are characters inside text, so the page filter flips their colors
+     (a yellow heart turns brown) and no selector can reach them. Instead
+     Rover's text elements undo the page filter, and their text is repainted
+     light with text-fill-color, which color emoji ignore. Icons inside the
+     text are inverted again so they match the icons elsewhere. The heroes and
+     the header are left out: the heroes already show true colors, and the
+     home page header is restored along with its hero. */
+  if trueEmoji {
+    [class*="Text__StyledText"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Heading__StyledHeading"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Paragraph__StyledParagraph"]:not([data-qa-id$="hero"] *):not(header *) {
+      filter: media-filter i
+      -webkit-text-fill-color: text-fill i
+      text-decoration-color: text-fill i
+    }
+    [class*="Text__StyledText"] [class*="Text__StyledText"],
+    [class*="Text__StyledText"] [class*="Heading__StyledHeading"],
+    [class*="Text__StyledText"] [class*="Paragraph__StyledParagraph"],
+    [class*="Heading__StyledHeading"] [class*="Text__StyledText"],
+    [class*="Paragraph__StyledParagraph"] [class*="Text__StyledText"] {
+      filter: none i
+    }
+    [class*="Text__StyledText"] svg:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Text__StyledText"] img[src$=".svg"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Heading__StyledHeading"] svg:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Heading__StyledHeading"] img[src$=".svg"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Paragraph__StyledParagraph"] svg:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Paragraph__StyledParagraph"] img[src$=".svg"]:not([data-qa-id$="hero"] *):not(header *) {
+      filter: page-filter i
+    }
+    [class*="Text__StyledText"] img:not([src$=".svg"]):not([data-qa-id$="hero"] *):not(header *),
+    [class*="Heading__StyledHeading"] img:not([src$=".svg"]):not([data-qa-id$="hero"] *):not(header *),
+    [class*="Paragraph__StyledParagraph"] img:not([src$=".svg"]):not([data-qa-id$="hero"] *):not(header *) {
+      filter: none i
+    }
+  }
+
   /* ---- Heroes: keep Rover's own artwork (green plaid, seasonal art) ----
      These sections use CSS background images set by hashed classes, which no
      selector can find, so the whole hero is restored to its original colors. */
@@ -110,18 +158,21 @@ media-filter = unquote('hue-rotate(180deg) invert(1) contrast(' + restore + ')' 
     filter: media-filter i
   }
 
-  /* Maps (Google Maps on search, Mapbox/Leaflet elsewhere): correct the whole
-     container once and leave its tiles/markers alone. */
+  /* Maps (Google Maps on search, Mapbox/Leaflet elsewhere): filter the whole
+     container once and leave its tiles/markers alone. The search page shows a
+     static map image until the live map loads, so it gets the same filter. */
   .gm-style,
   .mapboxgl-map,
-  .leaflet-container {
-    filter: media-filter i
+  .leaflet-container,
+  img[class*="GeoMapStatic__StyledMapImage"] {
+    filter: map-filter i
   }
   .gm-style img, .gm-style canvas, .gm-style iframe, .gm-style [style*="background-image"],
   .mapboxgl-map img, .mapboxgl-map canvas,
   .leaflet-container img, .leaflet-container canvas {
     filter: none i
   }
+
 
   /* ---- Shadows: black shadows become white glows after inversion ---- */
   if noShadows {
