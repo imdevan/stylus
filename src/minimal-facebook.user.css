@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Minimal facebook
 @namespace      github.com/imdevan/stylus/minimal-facebook
-@version        1.4.0
+@version        1.5.0
 @description    A minimal facebook design. Most things are hidden but accessible. 
 @preprocessor   stylus
 @author         imdevan
@@ -13,6 +13,7 @@
 @var range hideTime "Hide Time" [0.5,0,4,0.1,'s']
 @var checkbox hideReels 'Hide Reels' 1
 @var checkbox hideAds "Hide Ads" 1
+@var checkbox noGroupMeta "No Group Meta (full width group feed)" 1
 
 // Todo: update toggles to match fb sidebars
 @var checkbox hideCreatePost "Hide Create Post" 1
@@ -219,4 +220,19 @@
     div[role="complementary"] div {        
         background-color: var(--bg) !important;
     }
+}
+@-moz-document url-prefix("https://www.facebook.com/groups/") {
+    /*
+     * Group pages: the feed column and the "About" / recent media column are siblings.
+     * The meta column is the only div after a div that contains the feed.
+     */
+	if noGroupMeta {
+		div[role="main"] div:has([role="feed"]) ~ div {
+			display: none !important;
+		}
+		div[role="main"] div:has([role="feed"]):has(~ div) {
+			max-width: none !important;
+			flex-basis: 100% !important;
+		}
+	}
 }
