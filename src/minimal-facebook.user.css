@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Minimal facebook
 @namespace      github.com/imdevan/stylus/minimal-facebook
-@version        1.5.0
+@version        1.5.1
 @description    A minimal facebook design. Most things are hidden but accessible. 
 @preprocessor   stylus
 @author         imdevan
@@ -13,7 +13,6 @@
 @var range hideTime "Hide Time" [0.5,0,4,0.1,'s']
 @var checkbox hideReels 'Hide Reels' 1
 @var checkbox hideAds "Hide Ads" 1
-@var checkbox noGroupMeta "No Group Meta (full width group feed)" 1
 
 // Todo: update toggles to match fb sidebars
 @var checkbox hideCreatePost "Hide Create Post" 1
@@ -24,6 +23,7 @@
 @var checkbox hideRecentMessages "Hide Recent Message" 1
 @var checkbox hideLeftSidebar "Hide Left Sidebar" 1
 @var checkbox hideRightSidebar "Hide Right Sidebar" 1
+@var checkbox noGroupMeta "No Group Meta (full width group feed)" 1
 
 @var range showDelay "Show Delay" [0,0,4,0.1,'s']
 ==/UserStyle== */
@@ -115,11 +115,18 @@
 			{showBlock}
 		}
 	}
+	/*
+	 * Hide the whole top bar (logo, search, nav, account controls and its background).
+	 * Opacity makes the banner its own stacking context, which drops it below the page
+	 * and breaks hover-to-reveal, so lift it above the content with a z-index.
+	 */
 	if hideTopMenu {
-		ul.xuk3077.x78zum5.x1iyjqo2.xl56j7k.xe11lzi.x1vy8oqc.x88anuq {
+		div[role="banner"] {
+			position: relative;
+			z-index: 3;
 			{hideBlock}
 		}
-		ul.xuk3077.x78zum5.x1iyjqo2.xl56j7k.xe11lzi.x1vy8oqc.x88anuq:hover {
+		div[role="banner"]:hover {
 			{showBlock}
 		}
 	}
@@ -222,6 +229,25 @@
     }
 }
 @-moz-document url-prefix("https://www.facebook.com/groups/") {
+    /*
+     * Group pages: the sticky group bar (tabs, Invite, Search, More) and its background.
+     * It is linked to the main top bar: hovering either one shows both.
+     * The group bar is matched as the child of main holding the tablist; :has() can't
+     * nest, so "group bar hovered" is written as a hovered child of main above the tablist.
+     */
+	if hideTopMenu {
+		div[role="main"] > div:has([role="tablist"]) {
+			opacity: 0;
+			transition: var(--hide-delay);
+		}
+		div[role="main"] > div:has([role="tablist"]):hover,
+		body:has(div[role="banner"]:hover) div[role="main"] > div:has([role="tablist"]),
+		body:has(div[role="main"] > div:hover [role="tablist"]) div[role="banner"] {
+			opacity: 1;
+			transition: var(--show-delay);
+		}
+	}
+
     /*
      * Group pages: the feed column and the "About" / recent media column are siblings.
      * The meta column is the only div after a div that contains the feed.
