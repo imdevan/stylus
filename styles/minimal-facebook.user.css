@@ -1,7 +1,7 @@
 /* ==UserStyle==
 @name           Minimal facebook
 @namespace      github.com/imdevan/stylus/minimal-facebook
-@version        1.5.1
+@version        1.5.2
 @description    A minimal facebook design. Most things are hidden but accessible. 
 @preprocessor   stylus
 @author         imdevan
@@ -200,8 +200,13 @@
 		}
 	}
 
-    /* Hide ads: sponsored posts in the news feed and the right rail "Sponsored" block */
+    /*
+     * Hide ads: sponsored posts in the news feed and the right rail "Sponsored" block.
+     * The "Ad" label is obfuscated, but ad posts carry a call-to-action button
+     * marked data-ad-rendering-role="cta-..." that organic posts don't have.
+     */
 	if hideAds {
+		div[role="main"] [aria-posinset]:has([data-ad-rendering-role^="cta"]),
 		div[role="main"] [aria-posinset]:has(a[href*="/ads/about"]),
 		div[role="main"] [aria-posinset]:has(a[href*="ad_preferences"]),
 		div[role="main"] [aria-posinset]:has(a[aria-label="Sponsored"]),
