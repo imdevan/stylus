@@ -1,13 +1,14 @@
 /* ==UserStyle==
 @name           Minimal Imgur
 @namespace      github.com/imdevan/stylus/minimul-imgur
-@version        1.2.2
+@version        1.3.0
 @description    My minimal take on imgur. Mostly designed around lurking. e.g. removed the created comment box.
 @preprocessor   stylus
 
 @author         imdevan
 
 @var color backgroundColor "Background (amoled off)" rgba(24,24,24,1)
+@var checkbox hideAds "Hide Ads & Banners" 1
 @var checkbox hidePoster "Hide Poster" 1
 @var checkbox hideEngagement "Hide Egagement" 1
 @var checkbox hideMostViral "Hide Most Viral" 1
@@ -68,11 +69,29 @@
         display: none !important;
     }
     
-    /** had to keep ad place holders in or it breaks loading :(
-    div[id*="Col-Child-Imgur/Home/InContent"] {
-        display: none !important;
+    if hideAds {
+        /* top leaderboard banner, bottom sticky banner, post-page bottom ad */
+        .Ad-SCTU,
+        .Ad-adhesive,
+        .Gallery-Content-BottomAd,
+        .BannerAd-cont,
+        .AdHomeContainer {
+            display: none !important;
+        }
+
+        /* in-feed ad tiles: collapse instead of display:none, the grid
+           needs the placeholders in the DOM or infinite scroll breaks */
+        .Grid-column > div:has(> .fast-grid-ad),
+        .Grid-column > div[id^="Col-Child-Imgur/"],
+        .Grid-column > div[id^="Col-Child-Ad"] {
+            visibility: hidden !important;
+            height: 0 !important;
+            min-height: 0 !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            overflow: hidden !important;
+        }
     }
-    */
     
     body,
     .GalleryPage-bg,
