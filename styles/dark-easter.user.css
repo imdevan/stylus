@@ -1,6 +1,6 @@
 /* ==UserStyle==
 @name           Dark Easter
-@version        1.0.0
+@version        1.0.1
 @description    Classy stylish, designery dark mode for easterswing.org
 @preprocessor   stylus
 
@@ -260,6 +260,58 @@ shade(c, amount)
   }
   ::placeholder {
     color: rgba(paper, .45) i;
+  }
+
+  /* ---- Embedded schedule (/schedule) ----
+     Not an iframe: a script renders plain HTML into .es-root, themed by --es-*
+     variables set on a generated id (#es-xxxxxx), hence the class selectors and
+     !important. Each category class (.es-c0, .es-c1...) sets --es-ev-bg: rather
+     than overriding those one by one, every event is a dark tint of its own
+     color with a full-strength edge, so new categories work too. */
+  .es-root {
+    --es-bg: surface i;
+    --es-surface: ink i;
+    --es-empty: mix(surface, ink, 45%) i;
+    --es-text: paper i;
+    --es-muted: mix(paper, ink, 65%) i;
+    --es-border: mix(paper, ink, 16%) i;
+    --es-head-bg: mix(accent, ink, 28%) i;
+    --es-head-fg: paper i;
+    --es-time-bg: mix(accent, ink, 13%) i;  /* opaque: sticky, events scroll under it */
+    --es-time-fg: lighten(accent, 12%) i;
+    --es-day: accent i;
+    --es-accent: accent i;
+    --es-accent-fg: ink i;
+    border: 1px solid rgba(paper, .08);
+  }
+
+  .es-root .es-ev,
+  .es-root .es-li-card,
+  .es-root .es-dlg-top {
+    background: unquote('color-mix(in oklab, var(--es-ev-bg, #888) 24%, var(--es-surface))') i;
+    color: paper i;
+  }
+  .es-root .es-ev,
+  .es-root .es-li-card {
+    box-shadow: inset 3px 0 0 var(--es-ev-bg, #888);
+  }
+  .es-root .es-dlg-top {
+    box-shadow: inset 0 3px 0 var(--es-ev-bg, #888);
+  }
+
+  /* Event details popup: its white is hardcoded */
+  .es-root .es-dlg {
+    background: surface i;
+  }
+
+  /* The search box draws its own frame: undo the form styles above */
+  .es-root .es-search input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]) {
+    background: none i;
+    border: 0 i;
+    border-radius: 0;
+  }
+  .es-root .es-search:focus-within {
+    border-color: accent i;
   }
 
   /* ---- Footer ---- */
