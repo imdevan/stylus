@@ -1,6 +1,6 @@
 /* ==UserStyle==
 @name           Rover Dark Mode
-@version        1.0.1
+@version        1.0.3
 @description    Dark mode for all of rover.com: search, sitter profiles, inbox, calendar, bookings and account pages. Photos, maps and video keep their real colors.
 @preprocessor   stylus
 
@@ -101,11 +101,19 @@ map-filter = darkMap ? unquote('invert(' + strength + ') hue-rotate(180deg) satu
       -webkit-text-fill-color: text-fill i
       text-decoration-color: text-fill i
     }
-    [class*="Text__StyledText"] [class*="Text__StyledText"],
-    [class*="Text__StyledText"] [class*="Heading__StyledHeading"],
-    [class*="Text__StyledText"] [class*="Paragraph__StyledParagraph"],
-    [class*="Heading__StyledHeading"] [class*="Text__StyledText"],
-    [class*="Paragraph__StyledParagraph"] [class*="Text__StyledText"] {
+    /* Text nested in text (inbox message headings) is already restored: a second
+       filter would turn it dark again. The :not()s are repeated so this
+       outranks the rule above. Don't shorten with :is(a, b): Stylus splits
+       selectors at those commas and drops the repeated parts. */
+    [class*="Text__StyledText"] [class*="Text__StyledText"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Text__StyledText"] [class*="Heading__StyledHeading"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Text__StyledText"] [class*="Paragraph__StyledParagraph"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Heading__StyledHeading"] [class*="Text__StyledText"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Heading__StyledHeading"] [class*="Heading__StyledHeading"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Heading__StyledHeading"] [class*="Paragraph__StyledParagraph"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Paragraph__StyledParagraph"] [class*="Text__StyledText"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Paragraph__StyledParagraph"] [class*="Heading__StyledHeading"]:not([data-qa-id$="hero"] *):not(header *),
+    [class*="Paragraph__StyledParagraph"] [class*="Paragraph__StyledParagraph"]:not([data-qa-id$="hero"] *):not(header *) {
       filter: none i
     }
     [class*="Text__StyledText"] svg:not([data-qa-id$="hero"] *):not(header *),
