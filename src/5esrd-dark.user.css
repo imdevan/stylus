@@ -1,0 +1,134 @@
+/* ==UserStyle==
+@name           5esrd Dark
+@version        1.0.0
+@description    Warm, low-glare dark mode for 5esrd.com: the rulebook look, by candlelight
+@preprocessor   stylus
+
+@var color    ink        "Background"                    #14120f
+@var color    surface    "Page, cards"                   #1d1a16
+@var color    paper      "Text"                          #e4dccd
+@var color    link       "Links, buttons"                #dd7f8b
+@var color    accent     "Accent (rules, link hover)"    #8db4ea
+@var color    toolbar    "Top bar"                       #0f0d0b
+@var checkbox dimImages  "Dim images slightly"           1
+==/UserStyle== */
+
+i = !important
+
+/*
+  How it works: 5esrd.com colors everything through --pna-* custom properties.
+  Its theme service writes them as inline styles on <html>, so they are
+  overridden here, on the same element, with !important. That re-colors the
+  whole site with almost no per-element patching.
+*/
+
+raised = lighten(surface, 5%)
+hairline = mix(paper, surface, 18%)
+muted = mix(paper, surface, 65%)
+error = #ff8a94
+
+/* Angular Material (tables, filters, tabs, fields, buttons) has its own --mat-*
+   tokens with fixed light colors. Grouped here by the color they should get. */
+mat-text = expansion-container-text-color expansion-header-text-color form-field-filled-hover-active-indicator-color form-field-filled-input-text-color form-field-outlined-hover-label-text-color form-field-outlined-hover-outline-color form-field-outlined-input-text-color form-field-select-option-text-color form-field-state-layer-color option-label-text-color option-selected-state-label-text-color paginator-container-text-color select-enabled-trigger-text-color tab-active-focus-label-text-color tab-active-hover-label-text-color tab-active-label-text-color tab-active-ripple-color tab-inactive-focus-label-text-color tab-inactive-hover-label-text-color tab-inactive-ripple-color tab-pagination-icon-color table-header-headline-color table-row-item-label-text-color button-tonal-label-text-color button-tonal-state-layer-color tooltip-supporting-text-color app-text-color
+mat-muted = tab-inactive-label-text-color expansion-header-description-color expansion-header-indicator-color form-field-enabled-select-arrow-color form-field-filled-active-indicator-color form-field-filled-hover-label-text-color form-field-filled-input-text-placeholder-color form-field-filled-label-text-color form-field-leading-icon-color form-field-outlined-input-text-placeholder-color form-field-outlined-label-text-color form-field-trailing-icon-color icon-button-icon-color icon-button-state-layer-color paginator-enabled-icon-color pseudo-checkbox-full-unselected-icon-color select-enabled-arrow-color select-placeholder-text-color
+mat-primary = button-filled-container-color button-outlined-label-text-color button-outlined-state-layer-color button-protected-label-text-color button-protected-state-layer-color button-text-label-text-color button-text-state-layer-color form-field-filled-caret-color form-field-filled-focus-active-indicator-color form-field-filled-focus-label-text-color form-field-focus-select-arrow-color form-field-outlined-caret-color form-field-outlined-focus-label-text-color form-field-outlined-focus-outline-color progress-spinner-active-indicator-color pseudo-checkbox-full-selected-icon-color pseudo-checkbox-minimal-selected-checkmark-color select-focused-arrow-color tab-active-focus-indicator-color tab-active-hover-indicator-color tab-active-indicator-color
+mat-on-primary = button-filled-label-text-color button-filled-state-layer-color pseudo-checkbox-full-selected-checkmark-color
+mat-surface = expansion-container-background-color paginator-container-background-color table-background-color pseudo-checkbox-full-disabled-selected-checkmark-color
+mat-raised = button-protected-container-color form-field-filled-container-color select-panel-background-color tooltip-container-color
+mat-hairline = tab-divider-color expansion-actions-divider-color form-field-outlined-outline-color table-row-item-outline-color button-outlined-outline-color
+mat-selected = button-tonal-container-color option-selected-state-layer-color
+mat-layer = ripple-color expansion-header-hover-state-layer-color expansion-header-focus-state-layer-color option-hover-state-layer-color option-focus-state-layer-color button-filled-disabled-container-color button-outlined-disabled-outline-color button-protected-disabled-container-color button-tonal-disabled-container-color form-field-outlined-disabled-outline-color form-field-filled-disabled-container-color
+mat-disabled = button-filled-disabled-label-text-color button-outlined-disabled-label-text-color button-protected-disabled-label-text-color button-text-disabled-label-text-color button-tonal-disabled-label-text-color expansion-header-disabled-state-text-color form-field-disabled-input-text-placeholder-color form-field-disabled-leading-icon-color form-field-disabled-select-arrow-color form-field-disabled-trailing-icon-color form-field-filled-disabled-active-indicator-color form-field-filled-disabled-input-text-color form-field-filled-disabled-label-text-color form-field-outlined-disabled-input-text-color form-field-outlined-disabled-label-text-color form-field-select-disabled-option-text-color icon-button-disabled-icon-color paginator-disabled-icon-color pseudo-checkbox-full-disabled-selected-icon-color pseudo-checkbox-full-disabled-unselected-icon-color pseudo-checkbox-minimal-disabled-selected-checkmark-color select-disabled-arrow-color select-disabled-trigger-text-color
+mat-error = form-field-error-focus-trailing-icon-color form-field-error-hover-trailing-icon-color form-field-error-text-color form-field-error-trailing-icon-color form-field-filled-error-active-indicator-color form-field-filled-error-caret-color form-field-filled-error-focus-active-indicator-color form-field-filled-error-focus-label-text-color form-field-filled-error-hover-active-indicator-color form-field-filled-error-hover-label-text-color form-field-filled-error-label-text-color form-field-outlined-error-caret-color form-field-outlined-error-focus-label-text-color form-field-outlined-error-focus-outline-color form-field-outlined-error-hover-label-text-color form-field-outlined-error-hover-outline-color form-field-outlined-error-label-text-color form-field-outlined-error-outline-color select-invalid-arrow-color
+
+mat(names, value)
+  for name in names
+    --mat-{name}: value i
+
+@-moz-document domain("5esrd.com") {
+
+  /* ---- Palette ---- */
+  html {
+    color-scheme: dark i;
+
+    --pna-bg: ink i;
+    --pna-surface: surface i;
+    --pna-sidenav-bg: mix(ink, surface, 50%) i;
+    --pna-border: hairline i;
+    --pna-text: paper i;
+    --pna-text-muted: muted i;
+    --pna-nav-text: paper i;
+    --pna-heading-color: lighten(paper, 6%) i;
+
+    --pna-primary: link i;
+    --pna-primary-contrast: ink i;
+    --pna-accent: accent i;
+    --pna-link: link i;
+    --pna-link-hover: accent i;
+    --pna-rule: accent i;
+
+    --pna-toolbar-bg: toolbar i;
+    --pna-toolbar-text: paper i;
+
+    --pna-table-head-bg: lighten(surface, 8%) i;
+    --pna-table-head-text: lighten(paper, 6%) i;
+    --pna-table-stripe: raised i;
+    --pna-table-border: hairline i;
+
+    --pna-callout-bg: raised i;
+    --pna-callout-border: #b08d4f i;
+    --pna-badge-bg: #c9a566 i;
+    --pna-badge-text: ink i;
+    --pna-highlight: #4a3b12 i;
+
+    --pna-error: error i;
+    --pna-danger: #c23a48 i;
+    --pna-danger-text: #fff i;
+    --pna-warning-bg: #33290f i;
+    --pna-warning-text: #f0d48a i;
+    --pna-warning-border: #6b5520 i;
+
+    --pna-shadow-card: 0 2px 12px rgba(0, 0, 0, .5) i;
+    --pna-shadow-rail: 0 0 8px rgba(0, 0, 0, .4) i;
+    --pna-bg-image-content: none i; /* light paper texture */
+
+    /* ---- Angular Material ---- */
+    --mat-app-background-color: ink i;
+    mat(mat-text, paper);
+    mat(mat-muted, muted);
+    mat(mat-primary, link);
+    mat(mat-on-primary, ink);
+    mat(mat-surface, surface);
+    mat(mat-raised, raised);
+    mat(mat-hairline, hairline);
+    mat(mat-selected, mix(link, surface, 25%));
+    mat(mat-layer, rgba(paper, .1));
+    mat(mat-disabled, rgba(paper, .38));
+    mat(mat-error, error);
+  }
+
+  ::selection {
+    background: rgba(link, .35);
+  }
+
+  /* The top bar is as dark as the page: a hairline keeps its edge */
+  header.toolbar {
+    box-shadow: 0 1px 0 hairline i;
+  }
+
+  /* The site hard-codes white text on these primary-colored buttons */
+  .alpha-btn.active,
+  .pn-tk-send {
+    color: ink i;
+  }
+
+  .pn-tk-error {
+    color: error i;
+  }
+
+  if dimImages {
+    main img {
+      filter: brightness(.88);
+    }
+  }
+}
