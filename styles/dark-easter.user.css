@@ -1,6 +1,6 @@
 /* ==UserStyle==
 @name           Dark Easter
-@version        1.0.1
+@version        1.0.2
 @description    Classy stylish, designery dark mode for easterswing.org
 @preprocessor   stylus
 
@@ -262,12 +262,21 @@ shade(c, amount)
     color: rgba(paper, .45) i;
   }
 
+  /* ---- Animated gradient banners (the /schedule title) ----
+     Their text is set to the palette's "white", which is ink here: make it
+     really white, and deepen the gradient so it stays readable. */
+  .page-section:has(.background-fx-canvas) .sqsrte-text-color--white {
+    color: #fff i;
+  }
+  .page-section .background-fx-canvas {
+    filter: brightness(.5) saturate(1.3);
+  }
+
   /* ---- Embedded schedule (/schedule) ----
      Not an iframe: a script renders plain HTML into .es-root, themed by --es-*
      variables set on a generated id (#es-xxxxxx), hence the class selectors and
-     !important. Each category class (.es-c0, .es-c1...) sets --es-ev-bg: rather
-     than overriding those one by one, every event is a dark tint of its own
-     color with a full-strength edge, so new categories work too. */
+     !important. Events keep their own category colors (.es-c0, .es-c1... set
+     --es-ev-bg and --es-ev-fg); only the frame around them goes dark. */
   .es-root {
     --es-bg: surface i;
     --es-surface: ink i;
@@ -283,20 +292,6 @@ shade(c, amount)
     --es-accent: accent i;
     --es-accent-fg: ink i;
     border: 1px solid rgba(paper, .08);
-  }
-
-  .es-root .es-ev,
-  .es-root .es-li-card,
-  .es-root .es-dlg-top {
-    background: unquote('color-mix(in oklab, var(--es-ev-bg, #888) 24%, var(--es-surface))') i;
-    color: paper i;
-  }
-  .es-root .es-ev,
-  .es-root .es-li-card {
-    box-shadow: inset 3px 0 0 var(--es-ev-bg, #888);
-  }
-  .es-root .es-dlg-top {
-    box-shadow: inset 0 3px 0 var(--es-ev-bg, #888);
   }
 
   /* Event details popup: its white is hardcoded */
